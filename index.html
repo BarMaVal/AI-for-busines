@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейросети для работы и бизнеса — курс методолога</title>
+    <meta name="description" content="Практический курс по нейросетям для профессионалов. Автоматизируйте рутину и экономьте до 10 часов в неделю без программирования.">
+    <!-- Подключаем современный sans-serif шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS-ПЕРЕМЕННЫЕ ===== */
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-muted: #5c5c5c;
+            --color-accent: #4F46E5;
+            --color-accent-hover: #4338CA;
+            --color-accent-soft: #EEF2FF;
+            --color-border: #e5e7eb;
+            --color-card: #fafafa;
+
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            --space-2xl: 96px;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+
+            --container-max: 1200px;
+            --transition: 0.25s ease;
+        }
+
+        /* ===== RESET И БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ШАПКА (HEADER) ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            gap: var(--space-md);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav__list {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .nav__link {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: color var(--transition);
+        }
+
+        .nav__link:hover,
+        .nav__link:focus-visible {
+            color: var(--color-accent);
+        }
+
+        .nav__cta {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        /* Мобильное меню — скрыто на десктопе */
+        .nav__burger {
+            display: none;
+            width: 32px;
+            height: 32px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav__burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--color-text);
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: var(--space-2xl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero__inner {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .hero__title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero__title .accent {
+            color: var(--color-accent);
+        }
+
+        .hero__subtitle {
+            font-size: clamp(16px, 1.5vw, 19px);
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            max-width: 560px;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        /* Декоративная иллюстрация — SVG ИИ-ассистент */
+        .hero__visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1 / 1;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .hero__visual svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .hero__badge {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero__badge--top {
+            top: 10%;
+            right: 0;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero__badge--bottom {
+            bottom: 10%;
+            left: 0;
+            animation: float 4s ease-in-out infinite 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
+        section {
+            padding: var(--space-2xl) 0;
+        }
+
+        .section__title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            text-align: center;
+        }
+
+        .section__subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        /* ===== БЛОК "ДЛЯ КОГО ЭТОТ КУРС" ===== */
+        .audience {
+            background-color: var(--color-card);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: all var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border-color: var(--color-accent);
+        }
+
+        .card__icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--color-accent-soft);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: var(--space-md);
+        }
+
+        .card__title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card__text {
+            color: var(--color-text-muted);
+            font-size: 15px;
+        }
+
+        /* ===== БЛОК "БОЛИ И РЕШЕНИЯ" ===== */
+        .pain-solution__list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .pain-solution__row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--space-md);
+            align-items: stretch;
+            padding: var(--space-md);
+            background-color: var(--color-card);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+        }
+
+        .pain-solution__row:hover {
+            background-color: #fff;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .pain,
+        .solution {
+            padding: var(--space-sm);
+        }
+
+        .pain__label,
+        .solution__label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pain__label {
+            color: #dc2626;
+        }
+
+        .solution__label {
+            color: #16a34a;
+        }
+
+        .pain__text,
+        .solution__text {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .pain__text {
+            color: var(--color-text);
+        }
+
+        .solution__text {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .pain-solution__arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* ===== БЛОК "РЕЗУЛЬТАТ КУРСА" ===== */
+        .results {
+            background-color: var(--color-card);
+        }
+
+        .results__list {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .results__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background-color: #fff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition);
+        }
+
+        .results__item:hover {
+            border-color: var(--color-accent);
+            transform: translateX(4px);
+        }
+
+        .results__check {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background-color: var(--color-accent-soft);
+            color: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .results__text {
+            font-size: 16px;
+            padding-top: 2px;
+        }
+
+        /* ===== БЛОК "КАК УСТРОЕНО ОБУЧЕНИЕ" ===== */
+        .principles__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+        }
+
+        .principle {
+            text-align: left;
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+        }
+
+        .principle:hover {
+            background-color: var(--color-accent-soft);
+        }
+
+        .principle__icon {
+            font-size: 32px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .principle__title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .principle__text {
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== CTA-БЛОК ===== */
+        .cta {
+            padding: var(--space-xl) 0;
+        }
+
+        .cta__inner {
+            background: linear-gradient(135deg, var(--color-accent) 0%, #6366F1 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta__inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta__title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            position: relative;
+            letter-spacing: -0.02em;
+        }
+
+        .cta__subtitle {
+            font-size: 17px;
+            opacity: 0.9;
+            margin-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .cta__btn {
+            background-color: #fff;
+            color: var(--color-accent);
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .cta__btn:hover {
+            background-color: var(--color-accent-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background-color: var(--color-card);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer__inner {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer__brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer__brand-text {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            max-width: 320px;
+        }
+
+        .footer__heading {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer__list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer__link {
+            font-size: 15px;
+            color: var(--color-text-muted);
+            transition: color var(--transition);
+        }
+
+        .footer__link:hover {
+            color: var(--color-accent);
+        }
+
+        .footer__socials {
+            display: flex;
+            gap: 12px;
+            margin-top: var(--space-sm);
+        }
+
+        .footer__social {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+
+        .footer__social:hover {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer__social svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer__bottom {
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+
+        /* Планшеты */
+        @media (max-width: 1024px) {
+            .principles__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero__subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero__buttons {
+                justify-content: center;
+            }
+
+            .hero__visual {
+                max-width: 360px;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Мобильные */
+        @media (max-width: 768px) {
+            :root {
+                --space-xl: 48px;
+                --space-2xl: 64px;
+            }
+
+            .nav__list,
+            .nav__cta {
+                display: none;
+            }
+
+            .nav__burger {
+                display: flex;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pain-solution__row {
+                grid-template-columns: 1fr;
+                gap: var(--space-sm);
+            }
+
+            .pain-solution__arrow {
+                transform: rotate(90deg);
+                padding: 4px 0;
+            }
+
+            .pain,
+            .solution {
+                padding: var(--space-xs) 0;
+            }
+
+            .principles__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer__brand-text {
+                margin: 0 auto;
+            }
+
+            .footer__socials {
+                justify-content: center;
+            }
+
+            .cta__inner {
+                padding: var(--space-lg) var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА (HEADER) ===== -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">Методолог <span>/ Анна</span></a>
+            <nav class="nav" aria-label="Главная навигация">
+                <ul class="nav__list">
+                    <li><a href="#program" class="nav__link">Программа</a></li>
+                    <li><a href="#lesson" class="nav__link">Пример урока</a></li>
+                    <li><a href="#practice" class="nav__link">Практика</a></li>
+                    <li><a href="#about" class="nav__link">Обо мне</a></li>
+                </ul>
+                <a href="#signup" class="btn btn-primary nav__cta">Записаться</a>
+                <button class="nav__burger" aria-label="Открыть меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== ПЕРВЫЙ ЭКРАН (HERO) ===== -->
+        <section class="hero" id="program">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <h1 class="hero__title">
+                        Освой ИИ-ассистентов за 3 недели и <span class="accent">делегируй им рутину</span>
+                    </h1>
+                    <p class="hero__subtitle">
+                        Практический курс для профессионалов, которые хотят экономить до 10 часов в неделю с помощью нейросетей — без программирования и сложных терминов.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="#program" class="btn btn-primary">Смотреть программу</a>
+                        <a href="#lesson" class="btn btn-secondary">Пример урока</a>
+                    </div>
+                </div>
+
+                <!-- Декоративная иллюстрация -->
+                <div class="hero__visual" aria-hidden="true">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Фоновый круг -->
+                        <circle cx="200" cy="200" r="180" fill="#EEF2FF"/>
+                        <!-- Орбиты -->
+                        <circle cx="200" cy="200" r="140" fill="none" stroke="#4F46E5" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
+                        <circle cx="200" cy="200" r="100" fill="none" stroke="#4F46E5" stroke-width="1" stroke-dasharray="4 6" opacity="0.3"/>
+                        <!-- Центральный элемент — "мозг" ИИ -->
+                        <circle cx="200" cy="200" r="60" fill="#4F46E5"/>
+                        <circle cx="200" cy="200" r="60" fill="url(#grad1)"/>
+                        <!-- Иконка внутри -->
+                        <path d="M175 185 Q175 170 190 170 L210 170 Q225 170 225 185 L225 200 Q225 210 215 210 L185 210 Q175 210 175 200 Z" fill="#fff" opacity="0.95"/>
+                        <circle cx="190" cy="190" r="4" fill="#4F46E5"/>
+                        <circle cx="210" cy="190" r="4" fill="#4F46E5"/>
+                        <path d="M188 200 Q200 208 212 200" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Точки на орбитах -->
+                        <circle cx="340" cy="200" r="8" fill="#4F46E5"/>
+                        <circle cx="60" cy="200" r="8" fill="#4F46E5" opacity="0.6"/>
+                        <circle cx="200" cy="60" r="6" fill="#4F46E5" opacity="0.8"/>
+                        <circle cx="200" cy="340" r="6" fill="#4F46E5" opacity="0.5"/>
+                        <!-- Градиент -->
+                        <defs>
+                            <radialGradient id="grad1" cx="50%" cy="30%">
+                                <stop offset="0%" stop-color="#6366F1"/>
+                                <stop offset="100%" stop-color="#4F46E5"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+
+                    <div class="hero__badge hero__badge--top">
+                        <span>⚡</span> Экономия 10 часов в неделю
+                    </div>
+                    <div class="hero__badge hero__badge--bottom">
+                        <span>🎯</span> 80% — практика
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "ДЛЯ КОГО ЭТОТ КУРС" ===== -->
+        <section class="audience" id="audience">
+            <div class="container">
+                <h2 class="section__title">Для кого этот курс</h2>
+                <p class="section__subtitle">Курс подойдёт тем, кто ценит своё время и хочет работать умнее, а не больше.</p>
+
+                <div class="cards-grid">
+                    <article class="card">
+                        <div class="card__icon">🧑‍💼</div>
+                        <h3 class="card__title">Фрилансеры и самозанятые</h3>
+                        <p class="card__text">Которые хотят делать больше за меньшее время и увеличить свой доход без выгорания.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card__icon">📊</div>
+                        <h3 class="card__title">Маркетологи и контент-менеджеры</h3>
+                        <p class="card__text">Которым нужно генерировать идеи, тексты и креативы быстрее и качественнее.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card__icon">🏢</div>
+                        <h3 class="card__title">Владельцы малого бизнеса</h3>
+                        <p class="card__text">Которые хотят автоматизировать операционку и делегировать рутину ИИ-ассистентам.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "БОЛИ И РЕШЕНИЯ" ===== -->
+        <section class="pain-solution" id="lesson">
+            <div class="container">
+                <h2 class="section__title">Знакомо?</h2>
+                <p class="section__subtitle">Мы собрали типичные проблемы и показали, как нейросети решают каждую из них.</p>
+
+                <div class="pain-solution__list">
+                    <!-- Боль 1 -->
+                    <div class="pain-solution__row">
+                        <div class="pain">
+                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <p class="pain__text">Тратите часы на написание текстов, поиск референсов, составление таблиц</p>
+                        </div>
+                        <div class="pain-solution__arrow" aria-hidden="true">→</div>
+                        <div class="solution">
+                            <div class="solution__label"><span>✅</span> Решение</div>
+                            <p class="solution__text">Научитесь делать это за 5 минут с помощью правильных промптов</p>
+                        </div>
+                    </div>
+
+                    <!-- Боль 2 -->
+                    <div class="pain-solution__row">
+                        <div class="pain">
+                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <p class="pain__text">Боитесь, что ИИ заменит вашу профессию</p>
+                        </div>
+                        <div class="pain-solution__arrow" aria-hidden="true">→</div>
+                        <div class="solution">
+                            <div class="solution__label"><span>✅</span> Решение</div>
+                            <p class="solution__text">Освоите ИИ как инструмент и станете ценнее на рынке</p>
+                        </div>
+                    </div>
+
+                    <!-- Боль 3 -->
+                    <div class="pain-solution__row">
+                        <div class="pain">
+                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <p class="pain__text">Пробовали нейросети, но результат всегда «водянистый»</p>
+                        </div>
+                        <div class="pain-solution__arrow" aria-hidden="true">→</div>
+                        <div class="solution">
+                            <div class="solution__label"><span>✅</span> Решение</div>
+                            <p class="solution__text">Получите готовые формулы промптов, которые работают с первого раза</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "РЕЗУЛЬТАТ КУРСА" ===== -->
+        <section class="results" id="results">
+            <div class="container">
+                <h2 class="section__title">Что вы будете уметь после курса</h2>
+                <p class="section__subtitle">Конкретные навыки, которые вы сможете применять уже с первой недели.</p>
+
+                <ul class="results__list">
+                    <li class="results__item">
+                        <span class="results__check">✓</span>
+                        <span class="results__text">Писать промпты по формуле РОЛЬ-КОНТЕКСТ-ЗАДАЧА</span>
+                    </li>
+                    <li class="results__item">
+                        <span class="results__check">✓</span>
+                        <span class="results__text">Настраивать ИИ-ассистента под свой тон голоса</span>
+                    </li>
+                    <li class="results__item">
+                        <span class="results__check">✓</span>
+                        <span class="results__text">Автоматизировать рутинные задачи: таблицы, письма, отчёты</span>
+                    </li>
+                    <li class="results__item">
+                        <span class="results__check">✓</span>
+                        <span class="results__text">Генерировать идеи для контента и маркетинга</span>
+                    </li>
+                    <li class="results__item">
+                        <span class="results__check">✓</span>
+                        <span class="results__text">Интегрировать нейросети в свои рабочие процессы</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "КАК УСТРОЕНО ОБУЧЕНИЕ" ===== -->
+        <section class="principles" id="practice">
+            <div class="container">
+                <h2 class="section__title">Обучение, созданное для взрослых</h2>
+                <p class="section__subtitle">Мы используем принципы андрагогики — чтобы курс работал, а не просто «проходил».</p>
+
+                <div class="principles__grid">
+                    <article class="principle">
+                        <div class="principle__icon">⏱</div>
+                        <h3 class="principle__title">Уважение к времени</h3>
+                        <p class="principle__text">Уроки по 10–15 минут — можно смотреть в обеденный перерыв или по дороге на работу.</p>
+                    </article>
+
+                    <article class="principle">
+                        <div class="principle__icon">🎯</div>
+                        <h3 class="principle__title">Практика с первого дня</h3>
+                        <p class="principle__text">80% времени — применение. Никакой «воды», только реальные задачи из вашей работы.</p>
+                    </article>
+
+                    <article class="principle">
+                        <div class="principle__icon">🧠</div>
+                        <h3 class="principle__title">Опора на ваш опыт</h3>
+                        <p class="principle__text">Не учим с нуля, а развиваем то, что уже есть. Ваш опыт — главный ресурс курса.</p>
+                    </article>
+
+                    <article class="principle">
+                        <div class="principle__icon">📈</div>
+                        <h3 class="principle__title">Видимый результат</h3>
+                        <p class="principle__text">Каждую неделю — применимый навык, который сразу экономит ваше время.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA-БЛОК ===== -->
+        <section class="cta" id="signup">
+            <div class="container">
+                <div class="cta__inner">
+                    <h2 class="cta__title">Готовы начать?</h2>
+                    <p class="cta__subtitle">Следующий поток стартует скоро. Оставьте заявку — и мы пришлём подробную программу.</p>
+                    <a href="#" class="btn cta__btn">Записаться на курс</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer" id="about">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <div class="footer__brand-title">Анна Иванова</div>
+                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы, которые действительно работают.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="VK">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="Email">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Контакты</h4>
+                    <ul class="footer__list">
+                        <li><a href="mailto:hello@example.com" class="footer__link">hello@example.com</a></li>
+                        <li><a href="https://t.me/example" class="footer__link">Telegram: @example</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Навигация</h4>
+                    <ul class="footer__list">
+                        <li><a href="#program" class="footer__link">Программа</a></li>
+                        <li><a href="#lesson" class="footer__link">Пример урока</a></li>
+                        <li><a href="#practice" class="footer__link">Практика</a></li>
+                        <li><a href="#about" class="footer__link">Обо мне</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                © 2026. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
