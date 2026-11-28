@@ -5,23 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Нейросети для работы и бизнеса — курс методолога</title>
     <meta name="description" content="Практический курс по нейросетям для профессионалов. Автоматизируйте рутину и экономьте до 10 часов в неделю без программирования.">
-    <!-- Подключаем современный sans-serif шрифт -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ai.png">
 
     <style>
-        /* ===== CSS-ПЕРЕМЕННЫЕ ===== */
+        /* ===== CSS-ПЕРЕМЕННЫЕ: НЕОНОВАЯ ТЕМА ===== */
         :root {
-            --color-bg: #ffffff;
-            --color-text: #1a1a1a;
-            --color-text-muted: #5c5c5c;
-            --color-accent: #4F46E5;
-            --color-accent-hover: #4338CA;
-            --color-accent-soft: #EEF2FF;
-            --color-border: #e5e7eb;
-            --color-card: #fafafa;
-
+            --color-bg: #0a0a0f;
+            --color-bg-elevated: #0f0f1a;
+            --color-text: #e5e7eb;
+            --color-text-muted: #9ca3af;
+            
+            /* Неоновые акценты */
+            --neon-yellow: #FACC15;
+            --neon-cyan: #22D3EE;
+            --neon-purple: #A855F7;
+            
+            /* Полупрозрачные версии для рамок */
+            --neon-cyan-20: rgba(34, 211, 238, 0.2);
+            --neon-cyan-40: rgba(34, 211, 238, 0.4);
+            --neon-yellow-20: rgba(250, 204, 21, 0.2);
+            --neon-purple-20: rgba(168, 85, 247, 0.2);
+            
             --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
             --space-xs: 8px;
@@ -36,7 +43,7 @@
             --radius-lg: 20px;
 
             --container-max: 1200px;
-            --transition: 0.25s ease;
+            --transition: 0.3s ease;
         }
 
         /* ===== RESET И БАЗОВЫЕ СТИЛИ ===== */
@@ -57,6 +64,36 @@
             line-height: 1.6;
             font-size: 16px;
             -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые неоновые блобы */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: var(--neon-purple);
+            top: -200px;
+            right: -200px;
+        }
+
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: var(--neon-cyan);
+            bottom: -150px;
+            left: -150px;
         }
 
         img, svg {
@@ -85,6 +122,8 @@
             max-width: var(--container-max);
             margin: 0 auto;
             padding: 0 var(--space-md);
+            position: relative;
+            z-index: 1;
         }
 
         /* ===== КНОПКИ ===== */
@@ -100,33 +139,35 @@
             transition: all var(--transition);
             cursor: pointer;
             white-space: nowrap;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn:focus-visible {
-            outline: 3px solid var(--color-accent);
+            outline: 2px solid var(--neon-cyan);
             outline-offset: 2px;
         }
 
         .btn-primary {
-            background-color: var(--color-accent);
-            color: #fff;
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, #f59e0b 100%);
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.4), 0 0 40px rgba(250, 204, 21, 0.2);
         }
 
         .btn-primary:hover {
-            background-color: var(--color-accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.6), 0 0 60px rgba(250, 204, 21, 0.3);
         }
 
         .btn-secondary {
             background-color: transparent;
             color: var(--color-text);
-            border: 1.5px solid var(--color-border);
+            border: 1.5px solid var(--neon-cyan-20);
         }
 
         .btn-secondary:hover {
-            border-color: var(--color-accent);
-            color: var(--color-accent);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
             transform: translateY(-2px);
         }
 
@@ -135,10 +176,10 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(10, 10, 15, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--color-border);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.1);
         }
 
         .header__inner {
@@ -153,10 +194,10 @@
             font-weight: 700;
             font-size: 18px;
             letter-spacing: -0.02em;
-        }
-
-        .logo span {
-            color: var(--color-accent);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .nav {
@@ -174,12 +215,30 @@
             font-size: 15px;
             font-weight: 500;
             color: var(--color-text-muted);
-            transition: color var(--transition);
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width var(--transition);
+            box-shadow: 0 0 8px var(--neon-cyan);
         }
 
         .nav__link:hover,
         .nav__link:focus-visible {
-            color: var(--color-accent);
+            color: var(--neon-cyan);
+        }
+
+        .nav__link:hover::after,
+        .nav__link:focus-visible::after {
+            width: 100%;
         }
 
         .nav__cta {
@@ -187,7 +246,6 @@
             font-size: 14px;
         }
 
-        /* Мобильное меню — скрыто на десктопе */
         .nav__burger {
             display: none;
             width: 32px;
@@ -202,9 +260,10 @@
             display: block;
             width: 22px;
             height: 2px;
-            background-color: var(--color-text);
+            background-color: var(--neon-cyan);
             border-radius: 2px;
             transition: all var(--transition);
+            box-shadow: 0 0 6px var(--neon-cyan);
         }
 
         /* ===== HERO SECTION ===== */
@@ -230,7 +289,11 @@
         }
 
         .hero__title .accent {
-            color: var(--color-accent);
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(250, 204, 21, 0.5);
         }
 
         .hero__subtitle {
@@ -246,7 +309,6 @@
             flex-wrap: wrap;
         }
 
-        /* Декоративная иллюстрация — SVG ИИ-ассистент */
         .hero__visual {
             position: relative;
             display: flex;
@@ -260,20 +322,22 @@
         .hero__visual svg {
             width: 100%;
             height: auto;
+            filter: drop-shadow(0 0 40px rgba(34, 211, 238, 0.3));
         }
 
         .hero__badge {
             position: absolute;
-            background-color: #fff;
-            border: 1px solid var(--color-border);
+            background-color: rgba(15, 15, 26, 0.9);
+            border: 1px solid var(--neon-cyan-20);
             border-radius: var(--radius-md);
             padding: 12px 16px;
             font-size: 14px;
             font-weight: 500;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
             gap: 8px;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
         }
 
         .hero__badge--top {
@@ -296,6 +360,8 @@
         /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
         section {
             padding: var(--space-2xl) 0;
+            position: relative;
+            z-index: 1;
         }
 
         .section__title {
@@ -305,6 +371,10 @@
             line-height: 1.2;
             margin-bottom: var(--space-md);
             text-align: center;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .section__subtitle {
@@ -317,7 +387,7 @@
 
         /* ===== БЛОК "ДЛЯ КОГО ЭТОТ КУРС" ===== */
         .audience {
-            background-color: var(--color-card);
+            background-color: var(--color-bg-elevated);
         }
 
         .cards-grid {
@@ -327,35 +397,39 @@
         }
 
         .card {
-            background-color: #fff;
-            border: 1px solid var(--color-border);
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--neon-cyan-20);
             border-radius: var(--radius-lg);
             padding: var(--space-lg);
             transition: all var(--transition);
+            backdrop-filter: blur(10px);
         }
 
         .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-            border-color: var(--color-accent);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.3), 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         .card__icon {
             width: 56px;
             height: 56px;
-            background-color: var(--color-accent-soft);
+            background: linear-gradient(135deg, var(--neon-purple-20) 0%, var(--neon-cyan-20) 100%);
+            border: 1px solid var(--neon-purple-20);
             border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 28px;
             margin-bottom: var(--space-md);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
         }
 
         .card__title {
             font-size: 20px;
             font-weight: 700;
             margin-bottom: var(--space-xs);
+            color: var(--color-text);
         }
 
         .card__text {
@@ -378,14 +452,16 @@
             gap: var(--space-md);
             align-items: stretch;
             padding: var(--space-md);
-            background-color: var(--color-card);
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(168, 85, 247, 0.2);
             border-radius: var(--radius-lg);
             transition: all var(--transition);
+            backdrop-filter: blur(10px);
         }
 
         .pain-solution__row:hover {
-            background-color: #fff;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
         }
 
         .pain,
@@ -406,11 +482,13 @@
         }
 
         .pain__label {
-            color: #dc2626;
+            color: #ef4444;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
         }
 
         .solution__label {
-            color: #16a34a;
+            color: #10b981;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
         }
 
         .pain__text,
@@ -432,14 +510,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--color-accent);
+            color: var(--neon-cyan);
             font-size: 24px;
             font-weight: 700;
+            text-shadow: 0 0 15px var(--neon-cyan);
         }
 
         /* ===== БЛОК "РЕЗУЛЬТАТ КУРСА" ===== */
         .results {
-            background-color: var(--color-card);
+            background-color: var(--color-bg-elevated);
         }
 
         .results__list {
@@ -455,29 +534,32 @@
             align-items: flex-start;
             gap: var(--space-sm);
             padding: var(--space-sm) var(--space-md);
-            background-color: #fff;
+            background-color: rgba(255, 255, 255, 0.03);
             border-radius: var(--radius-md);
-            border: 1px solid var(--color-border);
+            border: 1px solid var(--neon-yellow-20);
             transition: all var(--transition);
+            backdrop-filter: blur(10px);
         }
 
         .results__item:hover {
-            border-color: var(--color-accent);
+            border-color: var(--neon-yellow);
             transform: translateX(4px);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
         }
 
         .results__check {
             flex-shrink: 0;
             width: 28px;
             height: 28px;
-            background-color: var(--color-accent-soft);
-            color: var(--color-accent);
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, #f59e0b 100%);
+            color: #0a0a0f;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 14px;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
         }
 
         .results__text {
@@ -497,21 +579,28 @@
             padding: var(--space-md);
             border-radius: var(--radius-lg);
             transition: all var(--transition);
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
         }
 
         .principle:hover {
-            background-color: var(--color-accent-soft);
+            background-color: rgba(34, 211, 238, 0.05);
+            border-color: var(--neon-cyan-20);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
         }
 
         .principle__icon {
             font-size: 32px;
             margin-bottom: var(--space-sm);
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
         }
 
         .principle__title {
             font-size: 17px;
             font-weight: 700;
             margin-bottom: 8px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
         }
 
         .principle__text {
@@ -525,13 +614,14 @@
         }
 
         .cta__inner {
-            background: linear-gradient(135deg, var(--color-accent) 0%, #6366F1 100%);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(34, 211, 238, 0.15) 100%);
+            border: 1px solid var(--neon-purple-20);
             border-radius: var(--radius-lg);
             padding: var(--space-xl) var(--space-lg);
             text-align: center;
-            color: #fff;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(10px);
         }
 
         .cta__inner::before {
@@ -541,8 +631,9 @@
             right: -20%;
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
             border-radius: 50%;
+            filter: blur(60px);
         }
 
         .cta__title {
@@ -551,34 +642,28 @@
             margin-bottom: var(--space-sm);
             position: relative;
             letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(250, 204, 21, 0.4);
         }
 
         .cta__subtitle {
             font-size: 17px;
-            opacity: 0.9;
+            color: var(--color-text-muted);
             margin-bottom: var(--space-lg);
             position: relative;
         }
 
         .cta__btn {
-            background-color: #fff;
-            color: var(--color-accent);
-            padding: 16px 36px;
-            font-size: 16px;
-            font-weight: 700;
             position: relative;
-        }
-
-        .cta__btn:hover {
-            background-color: var(--color-accent-soft);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
         }
 
         /* ===== ФУТЕР ===== */
         .footer {
-            background-color: var(--color-card);
-            border-top: 1px solid var(--color-border);
+            background-color: var(--color-bg-elevated);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
             padding: var(--space-xl) 0 var(--space-md);
         }
 
@@ -593,6 +678,10 @@
             font-size: 18px;
             font-weight: 700;
             margin-bottom: var(--space-xs);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .footer__brand-text {
@@ -607,6 +696,8 @@
             margin-bottom: var(--space-sm);
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
         }
 
         .footer__list {
@@ -618,11 +709,12 @@
         .footer__link {
             font-size: 15px;
             color: var(--color-text-muted);
-            transition: color var(--transition);
+            transition: all var(--transition);
         }
 
         .footer__link:hover {
-            color: var(--color-accent);
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
         }
 
         .footer__socials {
@@ -635,19 +727,21 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: #fff;
-            border: 1px solid var(--color-border);
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-cyan-20);
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all var(--transition);
+            color: var(--color-text-muted);
         }
 
         .footer__social:hover {
-            background-color: var(--color-accent);
-            border-color: var(--color-accent);
-            color: #fff;
+            background-color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            color: #0a0a0f;
             transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
         }
 
         .footer__social svg {
@@ -657,15 +751,25 @@
 
         .footer__bottom {
             padding-top: var(--space-md);
-            border-top: 1px solid var(--color-border);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
             text-align: center;
             font-size: 14px;
             color: var(--color-text-muted);
         }
 
+        /* ===== CANVAS ДЛЯ ЧАСТИЦ ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
         /* ===== АДАПТИВНОСТЬ ===== */
 
-        /* Планшеты */
         @media (max-width: 1024px) {
             .principles__grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -694,7 +798,6 @@
             }
         }
 
-        /* Мобильные */
         @media (max-width: 768px) {
             :root {
                 --space-xl: 48px;
@@ -750,22 +853,41 @@
                 padding: var(--space-lg) var(--space-md);
             }
         }
+
+        /* Отключение анимаций для пользователей с prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #particles-canvas {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <!-- Canvas для эффекта частиц -->
+    <canvas id="particles-canvas"></canvas>
+
     <!-- ===== ШАПКА (HEADER) ===== -->
     <header class="header">
         <div class="container header__inner">
-            <a href="#" class="logo">Методолог <span>/ Анна</span></a>
+            <a href="#" class="logo">Методолог / Марина</a>
             <nav class="nav" aria-label="Главная навигация">
                 <ul class="nav__list">
-                    <li><a href="#program" class="nav__link">Программа</a></li>
-                    <li><a href="#lesson" class="nav__link">Пример урока</a></li>
+                    <li><a href="index.html" class="nav__link">Главная</a></li>
+                    <li><a href="program.html" class="nav__link">Программа</a></li>
+                    <li><a href="lesson.html" class="nav__link">Пример урока</a></li>
                     <li><a href="#practice" class="nav__link">Практика</a></li>
                     <li><a href="#about" class="nav__link">Обо мне</a></li>
                 </ul>
-                <a href="#signup" class="btn btn-primary nav__cta">Записаться</a>
+                <a href="https://t.me/BarMaVal" class="btn btn-primary nav__cta">Записаться</a>
                 <button class="nav__burger" aria-label="Открыть меню">
                     <span></span><span></span><span></span>
                 </button>
@@ -786,8 +908,8 @@
                         Практический курс для профессионалов, которые хотят экономить до 10 часов в неделю с помощью нейросетей — без программирования и сложных терминов.
                     </p>
                     <div class="hero__buttons">
-                        <a href="#program" class="btn btn-primary">Смотреть программу</a>
-                        <a href="#lesson" class="btn btn-secondary">Пример урока</a>
+                        <a href="program.html" class="btn btn-primary">Смотреть программу</a>
+                        <a href="lesson.html" class="btn btn-secondary">Пример урока</a>
                     </div>
                 </div>
 
@@ -795,28 +917,27 @@
                 <div class="hero__visual" aria-hidden="true">
                     <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                         <!-- Фоновый круг -->
-                        <circle cx="200" cy="200" r="180" fill="#EEF2FF"/>
+                        <circle cx="200" cy="200" r="180" fill="rgba(34, 211, 238, 0.05)"/>
                         <!-- Орбиты -->
-                        <circle cx="200" cy="200" r="140" fill="none" stroke="#4F46E5" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
-                        <circle cx="200" cy="200" r="100" fill="none" stroke="#4F46E5" stroke-width="1" stroke-dasharray="4 6" opacity="0.3"/>
+                        <circle cx="200" cy="200" r="140" fill="none" stroke="#22D3EE" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
+                        <circle cx="200" cy="200" r="100" fill="none" stroke="#A855F7" stroke-width="1" stroke-dasharray="4 6" opacity="0.3"/>
                         <!-- Центральный элемент — "мозг" ИИ -->
-                        <circle cx="200" cy="200" r="60" fill="#4F46E5"/>
                         <circle cx="200" cy="200" r="60" fill="url(#grad1)"/>
                         <!-- Иконка внутри -->
-                        <path d="M175 185 Q175 170 190 170 L210 170 Q225 170 225 185 L225 200 Q225 210 215 210 L185 210 Q175 210 175 200 Z" fill="#fff" opacity="0.95"/>
-                        <circle cx="190" cy="190" r="4" fill="#4F46E5"/>
-                        <circle cx="210" cy="190" r="4" fill="#4F46E5"/>
-                        <path d="M188 200 Q200 208 212 200" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M175 185 Q175 170 190 170 L210 170 Q225 170 225 185 L225 200 Q225 210 215 210 L185 210 Q175 210 175 200 Z" fill="#0a0a0f" opacity="0.95"/>
+                        <circle cx="190" cy="190" r="4" fill="#22D3EE"/>
+                        <circle cx="210" cy="190" r="4" fill="#22D3EE"/>
+                        <path d="M188 200 Q200 208 212 200" stroke="#FACC15" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <!-- Точки на орбитах -->
-                        <circle cx="340" cy="200" r="8" fill="#4F46E5"/>
-                        <circle cx="60" cy="200" r="8" fill="#4F46E5" opacity="0.6"/>
-                        <circle cx="200" cy="60" r="6" fill="#4F46E5" opacity="0.8"/>
-                        <circle cx="200" cy="340" r="6" fill="#4F46E5" opacity="0.5"/>
+                        <circle cx="340" cy="200" r="8" fill="#FACC15"/>
+                        <circle cx="60" cy="200" r="8" fill="#A855F7" opacity="0.6"/>
+                        <circle cx="200" cy="60" r="6" fill="#22D3EE" opacity="0.8"/>
+                        <circle cx="200" cy="340" r="6" fill="#A855F7" opacity="0.5"/>
                         <!-- Градиент -->
                         <defs>
                             <radialGradient id="grad1" cx="50%" cy="30%">
-                                <stop offset="0%" stop-color="#6366F1"/>
-                                <stop offset="100%" stop-color="#4F46E5"/>
+                                <stop offset="0%" stop-color="#22D3EE"/>
+                                <stop offset="100%" stop-color="#A855F7"/>
                             </radialGradient>
                         </defs>
                     </svg>
@@ -835,7 +956,7 @@
         <section class="audience" id="audience">
             <div class="container">
                 <h2 class="section__title">Для кого этот курс</h2>
-                <p class="section__subtitle">Курс подойдёт тем, кто ценит своё время и хочет работать умнее, а не больше.</p>
+                <p class="section__subtitle">Курс подойдёт тем, кто ценит своё время и хочет работать эффективнее, а не больше.</p>
 
                 <div class="cards-grid">
                     <article class="card">
@@ -866,10 +987,10 @@
                 <p class="section__subtitle">Мы собрали типичные проблемы и показали, как нейросети решают каждую из них.</p>
 
                 <div class="pain-solution__list">
-                    <!-- Боль 1 -->
+                    <!-- Проблема 1 -->
                     <div class="pain-solution__row">
                         <div class="pain">
-                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <div class="pain__label"><span>❌</span> Проблема</div>
                             <p class="pain__text">Тратите часы на написание текстов, поиск референсов, составление таблиц</p>
                         </div>
                         <div class="pain-solution__arrow" aria-hidden="true">→</div>
@@ -882,7 +1003,7 @@
                     <!-- Боль 2 -->
                     <div class="pain-solution__row">
                         <div class="pain">
-                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <div class="pain__label"><span>❌</span> Проблема</div>
                             <p class="pain__text">Боитесь, что ИИ заменит вашу профессию</p>
                         </div>
                         <div class="pain-solution__arrow" aria-hidden="true">→</div>
@@ -895,7 +1016,7 @@
                     <!-- Боль 3 -->
                     <div class="pain-solution__row">
                         <div class="pain">
-                            <div class="pain__label"><span>❌</span> Боль</div>
+                            <div class="pain__label"><span>❌</span> Проблема</div>
                             <p class="pain__text">Пробовали нейросети, но результат всегда «водянистый»</p>
                         </div>
                         <div class="pain-solution__arrow" aria-hidden="true">→</div>
@@ -979,7 +1100,7 @@
                 <div class="cta__inner">
                     <h2 class="cta__title">Готовы начать?</h2>
                     <p class="cta__subtitle">Следующий поток стартует скоро. Оставьте заявку — и мы пришлём подробную программу.</p>
-                    <a href="#" class="btn cta__btn">Записаться на курс</a>
+                    <a href="https://t.me/BarMaVal" class="btn btn-primary cta__btn">Записаться на курс</a>
                 </div>
             </div>
         </section>
@@ -991,16 +1112,16 @@
         <div class="container">
             <div class="footer__inner">
                 <div class="footer__brand">
-                    <div class="footer__brand-title">Анна Иванова</div>
+                    <div class="footer__brand-title"> Марина Барышева</div>
                     <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы, которые действительно работают.</p>
                     <div class="footer__socials">
-                        <a href="#" class="footer__social" aria-label="Telegram">
+                        <a href="https://t.me/BarMaVal" class="footer__social" aria-label="Telegram">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z"/></svg>
                         </a>
                         <a href="#" class="footer__social" aria-label="VK">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z"/></svg>
                         </a>
-                        <a href="#" class="footer__social" aria-label="Email">
+                        <a href="mailto:bariska71@bk.com" class="footer__social" aria-label="Email">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         </a>
                     </div>
@@ -1009,16 +1130,17 @@
                 <div class="footer__column">
                     <h4 class="footer__heading">Контакты</h4>
                     <ul class="footer__list">
-                        <li><a href="mailto:hello@example.com" class="footer__link">hello@example.com</a></li>
-                        <li><a href="https://t.me/example" class="footer__link">Telegram: @example</a></li>
+                        <li><a href="mailto:bariska71@bk.com" class="footer__link">bariska71@bk.com</a></li>
+                        <li><a href="https://t.me/BarMaVal" class="footer__link">Telegram: @BarMaVal</a></li>
                     </ul>
                 </div>
 
                 <div class="footer__column">
                     <h4 class="footer__heading">Навигация</h4>
                     <ul class="footer__list">
-                        <li><a href="#program" class="footer__link">Программа</a></li>
-                        <li><a href="#lesson" class="footer__link">Пример урока</a></li>
+                        <li><a href="index.html" class="footer__link">Главная</a></li>
+                        <li><a href="program.html" class="footer__link">Программа</a></li>
+                        <li><a href="lesson.html" class="footer__link">Пример урока</a></li>
                         <li><a href="#practice" class="footer__link">Практика</a></li>
                         <li><a href="#about" class="footer__link">Обо мне</a></li>
                     </ul>
@@ -1030,6 +1152,134 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // ===== ЭФФЕКТ ЧАСТИЦ ЗА КУРСОРОМ =====
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Проверка на touch-устройства
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            
+            // Проверка prefers-reduced-motion
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            // Отключаем эффект на touch-устройствах или при prefers-reduced-motion
+            if (isTouchDevice || prefersReducedMotion) {
+                canvas.style.display = 'none';
+                return;
+            }
+            
+            // Цвета частиц
+            const particleColors = ['#FACC15', '#22D3EE', '#A855F7'];
+            
+            // Настройки
+            const MAX_PARTICLES = 50;
+            const PARTICLE_LIFE = 1000; // мс
+            
+            // Массив частиц
+            let particles = [];
+            
+            // Resize canvas
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Класс частицы
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 3 + 2;
+                    this.speedX = (Math.random() - 0.5) * 3;
+                    this.speedY = (Math.random() - 0.5) * 3;
+                    this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+                    this.life = PARTICLE_LIFE;
+                    this.maxLife = PARTICLE_LIFE;
+                    this.born = Date.now();
+                }
+                
+                update() {
+                    const age = Date.now() - this.born;
+                    this.life = this.maxLife - age;
+                    
+                    if (this.life <= 0) return false;
+                    
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    // Затухание скорости
+                    this.speedX *= 0.98;
+                    this.speedY *= 0.98;
+                    
+                    return true;
+                }
+                
+                draw() {
+                    const alpha = this.life / this.maxLife;
+                    const currentSize = this.size * alpha;
+                    
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    
+                    // Glow эффект
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = this.color;
+                    
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.restore();
+                }
+            }
+            
+            // Создание частиц при движении мыши
+            let lastMouseX = 0;
+            let lastMouseY = 0;
+            let lastSpawnTime = 0;
+            
+            window.addEventListener('mousemove', (e) => {
+                const now = Date.now();
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // Создаём частицы только если мышь двигается достаточно быстро
+                if (distance > 5 && now - lastSpawnTime > 16) {
+                    if (particles.length < MAX_PARTICLES) {
+                        particles.push(new Particle(e.clientX, e.clientY));
+                    }
+                    lastSpawnTime = now;
+                }
+                
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+            });
+            
+            // Анимационный цикл
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Обновляем и рисуем частицы
+                particles = particles.filter(p => {
+                    const alive = p.update();
+                    if (alive) p.draw();
+                    return alive;
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        })();
+    </script>
 
 </body>
 </html>
