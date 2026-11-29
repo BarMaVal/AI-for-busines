@@ -188,6 +188,7 @@
             justify-content: space-between;
             padding: var(--space-sm) 0;
             gap: var(--space-md);
+            position: relative;
         }
 
         .logo {
@@ -204,6 +205,7 @@
             display: flex;
             align-items: center;
             gap: var(--space-lg);
+            position: relative;
         }
 
         .nav__list {
@@ -254,6 +256,7 @@
             justify-content: center;
             align-items: center;
             gap: 4px;
+            z-index: 101;
         }
 
         .nav__burger span {
@@ -264,6 +267,81 @@
             border-radius: 2px;
             transition: all var(--transition);
             box-shadow: 0 0 6px var(--neon-cyan);
+        }
+
+        /* Анимация бургера в крестик */
+        .nav.is-open .nav__burger span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .nav.is-open .nav__burger span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav.is-open .nav__burger span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+        .nav__mobile {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--neon-cyan-20);
+            border-bottom: 1px solid var(--neon-cyan-20);
+            padding: var(--space-md);
+            z-index: 99;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav.is-open .nav__mobile {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav__mobile-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .nav__mobile-link {
+            display: block;
+            padding: var(--space-sm);
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--color-text);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .nav__mobile-link:hover,
+        .nav__mobile-link:focus-visible {
+            color: var(--neon-cyan);
+            background-color: rgba(34, 211, 238, 0.05);
+            border-color: var(--neon-cyan-20);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .nav__mobile-cta {
+            margin-top: var(--space-xs);
+            width: 100%;
         }
 
         /* ===== HERO SECTION ===== */
@@ -808,7 +886,7 @@
             .nav__cta {
                 display: none;
             }
-
+        
             .nav__burger {
                 display: flex;
             }
@@ -884,11 +962,24 @@
                     <li><a href="index.html" class="nav__link">Главная</a></li>
                     <li><a href="program.html" class="nav__link">Программа</a></li>
                     <li><a href="lesson.html" class="nav__link">Пример урока</a></li>
-                    <li><a href="#practice" class="nav__link">Практика</a></li>
-                    <li><a href="#about" class="nav__link">Обо мне</a></li>
+                    <li><a href="practice.html" class="nav__link">Практика</a></li>
+                    <li><a href="about.html" class="nav__link">Обо мне</a></li>
                 </ul>
                 <a href="https://t.me/BarMaVal" class="btn btn-primary nav__cta">Записаться</a>
-                <button class="nav__burger" aria-label="Открыть меню">
+                
+                <!-- Мобильное меню -->
+                <div class="nav__mobile" id="mobile-menu" aria-hidden="true">
+                    <ul class="nav__mobile-list">
+                        <li><a href="index.html" class="nav__mobile-link">Главная</a></li>
+                        <li><a href="program.html" class="nav__mobile-link">Программа</a></li>
+                        <li><a href="lesson.html" class="nav__mobile-link">Пример урока</a></li>
+                        <li><a href="practice.html" class="nav__mobile-link">Практика</a></li>
+                        <li><a href="about.html" class="nav__mobile-link">Обо мне</a></li>
+                        <li><a href="https://t.me/BarMaVal" class="btn btn-primary nav__mobile-cta">Записаться</a></li>
+                    </ul>
+                </div>
+                
+                <button class="nav__burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span><span></span><span></span>
                 </button>
             </nav>
@@ -902,7 +993,7 @@
             <div class="container hero__inner">
                 <div class="hero__content">
                     <h1 class="hero__title">
-                        Освой ИИ-ассистентов за 3 недели и <span class="accent">делегируй ему рутину</span>
+                        Освой ИИ-ассистентов за 3 недели и <span class="accent">делегируй им рутину</span>
                     </h1>
                     <p class="hero__subtitle">
                         Практический курс для профессионалов, которые хотят экономить до 10 часов в неделю с помощью нейросетей — без программирования и сложных терминов.
@@ -1141,8 +1232,8 @@
                         <li><a href="index.html" class="footer__link">Главная</a></li>
                         <li><a href="program.html" class="footer__link">Программа</a></li>
                         <li><a href="lesson.html" class="footer__link">Пример урока</a></li>
-                        <li><a href="#practice" class="footer__link">Практика</a></li>
-                        <li><a href="#about" class="footer__link">Обо мне</a></li>
+                        <li><a href="practice.html" class="footer__link">Практика</a></li>
+                        <li><a href="about.html" class="footer__link">Обо мне</a></li>
                     </ul>
                 </div>
             </div>
@@ -1278,6 +1369,65 @@
             }
             
             animate();
+        })();
+
+        // ===== МОБИЛЬНОЕ МЕНЮ: БУРГЕР =====
+        (function() {
+            const burger = document.getElementById('burger-btn');
+            const nav = burger ? burger.closest('.nav') : null;
+            
+            if (!burger || !nav) return;
+            
+            // Переключение меню
+            burger.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('is-open');
+                burger.setAttribute('aria-expanded', isOpen);
+                burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+                
+                // Блокируем скролл body при открытом меню
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+            
+            // Закрытие при клике на ссылку в мобильном меню
+            const mobileLinks = nav.querySelectorAll('.nav__mobile-link, .nav__mobile-cta');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('is-open');
+                    burger.setAttribute('aria-expanded', 'false');
+                    burger.setAttribute('aria-label', 'Открыть меню');
+                    document.body.style.overflow = '';
+                });
+            });
+            
+            // Закрытие при клике вне меню
+            document.addEventListener('click', (e) => {
+                if (!nav.contains(e.target) && nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                    burger.setAttribute('aria-expanded', 'false');
+                    burger.setAttribute('aria-label', 'Открыть меню');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Закрытие по Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                    burger.setAttribute('aria-expanded', 'false');
+                    burger.setAttribute('aria-label', 'Открыть меню');
+                    document.body.style.overflow = '';
+                    burger.focus();
+                }
+            });
+            
+            // Закрытие при изменении размера окна
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768 && nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                    burger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            });
         })();
     </script>
 
