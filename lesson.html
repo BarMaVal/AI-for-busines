@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пример урока — Нейросети для работы и бизнеса</title>
+    <meta name="description" content="Разбор одного урока курса: формула идеального промпта, интерактивный симулятор и методологический комментарий.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ai.png">
+
+    <style>
+        /* ===== CSS-ПЕРЕМЕННЫЕ: НЕОНОВАЯ ТЕМА ===== */
+        :root {
+            --color-bg: #0a0a0f;
+            --color-bg-elevated: #0f0f1a;
+            --color-text: #e5e7eb;
+            --color-text-muted: #9ca3af;
+            
+            /* Неоновые акценты */
+            --neon-yellow: #FACC15;
+            --neon-cyan: #22D3EE;
+            --neon-purple: #A855F7;
+            --neon-red: #ef4444;
+            --neon-green: #10b981;
+            
+            /* Полупрозрачные версии */
+            --neon-cyan-20: rgba(34, 211, 238, 0.2);
+            --neon-cyan-40: rgba(34, 211, 238, 0.4);
+            --neon-yellow-20: rgba(250, 204, 21, 0.2);
+            --neon-purple-20: rgba(168, 85, 247, 0.2);
+            --neon-red-20: rgba(239, 68, 68, 0.2);
+            --neon-green-20: rgba(16, 185, 129, 0.2);
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            --space-2xl: 96px;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+
+            --container-max: 1200px;
+            --transition: 0.3s ease;
+        }
+
+        /* ===== RESET И БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые неоновые блобы */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: var(--neon-purple);
+            top: -200px;
+            right: -200px;
+        }
+
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: var(--neon-cyan);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Скрытый текст для доступности */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, #f59e0b 100%);
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.4), 0 0 40px rgba(250, 204, 21, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.6), 0 0 60px rgba(250, 204, 21, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--neon-cyan-20);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--color-text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-ghost:hover {
+            color: var(--color-text);
+            border-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* ===== ШАПКА (HEADER) ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            gap: var(--space-md);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav__list {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .nav__link {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width var(--transition);
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .nav__link:hover,
+        .nav__link:focus-visible {
+            color: var(--neon-cyan);
+        }
+
+        .nav__link:hover::after,
+        .nav__link:focus-visible::after {
+            width: 100%;
+        }
+
+        /* Активная ссылка в навигации */
+        .nav__link--active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+
+        .nav__link--active::after {
+            width: 100%;
+        }
+
+        .nav__cta {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .nav__burger {
+            display: none;
+            width: 32px;
+            height: 32px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav__burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--neon-cyan);
+            border-radius: 2px;
+            transition: all var(--transition);
+            box-shadow: 0 0 6px var(--neon-cyan);
+        }
+
+        /* ===== HERO-БЛОК ПРИМЕРА УРОКА ===== */
+        .lesson-hero {
+            padding: var(--space-2xl) 0 var(--space-xl);
+            text-align: center;
+        }
+
+        .lesson-hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: rgba(250, 204, 21, 0.08);
+            border: 1px solid var(--neon-yellow-20);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--neon-yellow);
+            margin-bottom: var(--space-md);
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+        }
+
+        .lesson-hero__title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lesson-hero__subtitle {
+            font-size: clamp(16px, 1.8vw, 19px);
+            color: var(--color-text-muted);
+            max-width: 720px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .lesson-hero__meta {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .lesson-hero__meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .lesson-hero__meta-item span:first-child {
+            font-size: 18px;
+        }
+
+        /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
+        section {
+            padding: var(--space-2xl) 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section__title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            text-align: center;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section__subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        /* ===== БЛОК "БЫЛО / СТАЛО" ===== */
+        .comparison {
+            background-color: var(--color-bg-elevated);
+        }
+
+        .comparison__grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--space-md);
+            align-items: stretch;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .comparison__card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            backdrop-filter: blur(10px);
+            transition: all var(--transition);
+        }
+
+        .comparison__card--before {
+            border: 1px solid var(--neon-red-20);
+        }
+
+        .comparison__card--after {
+            border: 1px solid var(--neon-green-20);
+        }
+
+        .comparison__card:hover {
+            transform: translateY(-4px);
+        }
+
+        .comparison__card--before:hover {
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+            border-color: var(--neon-red);
+        }
+
+        .comparison__card--after:hover {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+            border-color: var(--neon-green);
+        }
+
+        .comparison__label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: var(--space-sm);
+        }
+
+        .comparison__label--before {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .comparison__label--after {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .comparison__title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .comparison__prompt {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            padding: var(--space-sm);
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-sm);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .comparison__card--before .comparison__prompt {
+            border: 1px solid var(--neon-red-20);
+            color: #fca5a5;
+        }
+
+        .comparison__card--after .comparison__prompt {
+            border: 1px solid var(--neon-green-20);
+            color: #6ee7b7;
+        }
+
+        .comparison__result {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            padding: var(--space-sm);
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-sm);
+            font-style: italic;
+        }
+
+        .comparison__arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* ===== БЛОК "ФОРМУЛА ИДЕАЛЬНОГО ПРОМПТА" ===== */
+        .formula {
+            padding: var(--space-2xl) 0;
+        }
+
+        .formula__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .formula-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            transition: all var(--transition);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--card-accent);
+            box-shadow: 0 0 20px var(--card-accent);
+        }
+
+        .formula-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--card-accent);
+            box-shadow: 0 0 25px color-mix(in srgb, var(--card-accent) 30%, transparent);
+        }
+
+        .formula-card--role {
+            --card-accent: var(--neon-yellow);
+            border: 1px solid var(--neon-yellow-20);
+        }
+
+        .formula-card--context {
+            --card-accent: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan-20);
+        }
+
+        .formula-card--task {
+            --card-accent: var(--neon-purple);
+            border: 1px solid var(--neon-purple-20);
+        }
+
+        .formula-card--format {
+            --card-accent: var(--neon-green);
+            border: 1px solid var(--neon-green-20);
+        }
+
+        .formula-card__number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--card-accent);
+            text-shadow: 0 0 10px color-mix(in srgb, var(--card-accent) 50%, transparent);
+            margin-bottom: var(--space-xs);
+            letter-spacing: 0.1em;
+        }
+
+        .formula-card__title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--card-accent);
+            text-shadow: 0 0 15px color-mix(in srgb, var(--card-accent) 40%, transparent);
+        }
+
+        .formula-card__desc {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-sm);
+        }
+
+        .formula-card__example {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: var(--space-xs);
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            border-left: 2px solid var(--card-accent);
+        }
+
+        .formula__actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        /* ===== БЛОК "ИНТЕРАКТИВНЫЙ СИМУЛЯТОР" ===== */
+        .simulator {
+            background-color: var(--color-bg-elevated);
+        }
+
+        .simulator__wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--neon-cyan-20);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .simulator__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .simulator__title {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .simulator__hint {
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+
+        .simulator__fields {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field__label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .field__label--role { color: var(--neon-yellow); }
+        .field__label--context { color: var(--neon-cyan); }
+        .field__label--task { color: var(--neon-purple); }
+        .field__label--format { color: var(--neon-green); }
+
+        .field__input {
+            font-family: var(--font-family);
+            font-size: 15px;
+            padding: 12px 16px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            transition: all var(--transition);
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .field__input::placeholder {
+            color: var(--color-text-muted);
+            opacity: 0.6;
+        }
+
+        .field__input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15), 0 0 15px rgba(34, 211, 238, 0.2);
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .simulator__actions {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-md);
+        }
+
+        .simulator__result {
+            position: relative;
+        }
+
+        .simulator__result-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--neon-cyan);
+            margin-bottom: var(--space-xs);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .simulator__result-box {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.7;
+            padding: var(--space-md);
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--neon-cyan-20);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            min-height: 120px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            transition: all var(--transition);
+        }
+
+        .simulator__result-box.is-empty {
+            color: var(--color-text-muted);
+            font-style: italic;
+            font-family: var(--font-family);
+        }
+
+        .simulator__result-box.has-content {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+        }
+
+        /* Уведомление "Скопировано" */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--neon-cyan);
+            color: #0a0a0f;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== БЛОК "РАЗБОР УРОКА ПО ШАГАМ" ===== */
+        .lesson-steps {
+            padding: var(--space-2xl) 0;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-yellow) 100%);
+            opacity: 0.3;
+        }
+
+        .timeline__item {
+            position: relative;
+            padding-bottom: var(--space-lg);
+        }
+
+        .timeline__item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline__marker {
+            position: absolute;
+            left: -40px;
+            top: 4px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--color-bg);
+            border: 2px solid var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+        }
+
+        .timeline__content {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            transition: all var(--transition);
+        }
+
+        .timeline__item:hover .timeline__content {
+            border-color: var(--neon-cyan-20);
+            background-color: rgba(34, 211, 238, 0.03);
+        }
+
+        .timeline__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .timeline__title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .timeline__duration {
+            font-size: 13px;
+            color: var(--neon-yellow);
+            padding: 4px 10px;
+            background-color: var(--neon-yellow-20);
+            border-radius: 20px;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(250, 204, 21, 0.3);
+        }
+
+        .timeline__desc {
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== БЛОК "МЕТОДОЛОГИЧЕСКИЙ КОММЕНТАРИЙ" ===== */
+        .methodology {
+            background-color: var(--color-bg-elevated);
+        }
+
+        .methodology__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+        }
+
+        .methodology-card {
+            text-align: left;
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+        }
+
+        .methodology-card:hover {
+            background-color: rgba(34, 211, 238, 0.05);
+            border-color: var(--neon-cyan-20);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .methodology-card__icon {
+            font-size: 32px;
+            margin-bottom: var(--space-sm);
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
+        }
+
+        .methodology-card__title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .methodology-card__text {
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== CTA-БЛОК ===== */
+        .cta {
+            padding: var(--space-xl) 0;
+        }
+
+        .cta__inner {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(34, 211, 238, 0.15) 100%);
+            border: 1px solid var(--neon-purple-20);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta__inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .cta__title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            position: relative;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(250, 204, 21, 0.4);
+        }
+
+        .cta__subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            position: relative;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta__buttons {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background-color: var(--color-bg-elevated);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer__inner {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer__brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer__brand-text {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            max-width: 320px;
+        }
+
+        .footer__heading {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .footer__list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer__link {
+            font-size: 15px;
+            color: var(--color-text-muted);
+            transition: all var(--transition);
+        }
+
+        .footer__link:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+
+        .footer__socials {
+            display: flex;
+            gap: 12px;
+            margin-top: var(--space-sm);
+        }
+
+        .footer__social {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-cyan-20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            color: var(--color-text-muted);
+        }
+
+        .footer__social:hover {
+            background-color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            color: #0a0a0f;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+        }
+
+        .footer__social svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer__bottom {
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== CANVAS ДЛЯ ЧАСТИЦ ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+
+        @media (max-width: 1024px) {
+            .methodology__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .formula__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison__arrow {
+                transform: rotate(90deg);
+                padding: 8px 0;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --space-xl: 48px;
+                --space-2xl: 64px;
+            }
+
+            .nav__list,
+            .nav__cta {
+                display: none;
+            }
+
+            .nav__burger {
+                display: flex;
+            }
+
+            .formula__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .methodology__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .simulator__wrapper {
+                padding: var(--space-md);
+            }
+
+            .timeline {
+                padding-left: 32px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline__marker {
+                left: -32px;
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer__brand-text {
+                margin: 0 auto;
+            }
+
+            .footer__socials {
+                justify-content: center;
+            }
+
+            .cta__inner {
+                padding: var(--space-lg) var(--space-md);
+            }
+        }
+
+        /* Отключение анимаций для prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #particles-canvas {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas для эффекта частиц -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== ШАПКА (HEADER) ===== -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">Методолог / Анна</a>
+            <nav class="nav" aria-label="Главная навигация">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Главная</a></li>
+                    <li><a href="program.html" class="nav__link">Программа</a></li>
+                    <li><a href="lesson.html" class="nav__link nav__link--active" aria-current="page">Пример урока</a></li>
+                    <li><a href="#practice" class="nav__link">Практика</a></li>
+                    <li><a href="#about" class="nav__link">Обо мне</a></li>
+                </ul>
+                <a href="#signup" class="btn btn-primary nav__cta">Записаться</a>
+                <button class="nav__burger" aria-label="Открыть меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO-БЛОК ПРИМЕРА УРОКА ===== -->
+        <section class="lesson-hero">
+            <div class="container">
+                <div class="lesson-hero__badge">
+                    <span>📘</span> Урок 2.1 из курса
+                </div>
+                <h1 class="lesson-hero__title">Формула идеального промпта</h1>
+                <p class="lesson-hero__subtitle">
+                    Разбираем один конкретный урок курса — чтобы вы увидели, как устроено обучение изнутри: от структуры до методологических решений.
+                </p>
+                <div class="lesson-hero__meta">
+                    <span class="lesson-hero__meta-item"><span>⏱</span> 15 минут</span>
+                    <span class="lesson-hero__meta-item"><span>🎥</span> Видео + практика</span>
+                    <span class="lesson-hero__meta-item"><span>🎯</span> Модуль «Искусство промптов»</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "БЫЛО / СТАЛО" ===== -->
+        <section class="comparison">
+            <div class="container">
+                <h2 class="section__title">Как меняется результат</h2>
+                <p class="section__subtitle">Одна и та же задача — но два совершенно разных подхода. Посмотрите, как формула меняет качество ответа ИИ.</p>
+
+                <div class="comparison__grid">
+                    <!-- БЫЛО -->
+                    <article class="comparison__card comparison__card--before">
+                        <div class="comparison__label comparison__label--before">
+                            <span>❌</span> Было
+                        </div>
+                        <h3 class="comparison__title">Обычный запрос</h3>
+                        <div class="comparison__prompt">Напиши пост про нейросети</div>
+                        <p class="comparison__result">
+                            Результат: «Нейросети — это интересно и полезно. Они помогают в работе и учёбе...» — общая «вода», которую невозможно использовать.
+                        </p>
+                    </article>
+
+                    <!-- СТРЕЛКА -->
+                    <div class="comparison__arrow" aria-hidden="true">→</div>
+
+                    <!-- СТАЛО -->
+                    <article class="comparison__card comparison__card--after">
+                        <div class="comparison__label comparison__label--after">
+                            <span>✅</span> Стало
+                        </div>
+                        <h3 class="comparison__title">Запрос по формуле</h3>
+                        <div class="comparison__prompt">РОЛЬ: SMM-менеджер для IT-бизнеса.
+КОНТЕКСТ: наш бренд — онлайн-школа для фрилансеров 30-45 лет.
+ЗАДАЧА: пост для Telegram о том, как нейросети экономят время.
+ФОРМАТ: 150-200 слов, 3 абзаца, эмодзи, CTA в конце.</div>
+                        <p class="comparison__result">
+                            Результат: готовый пост, который можно публиковать. Точно в тон бренда, с нужной структурой и призывом к действию.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "ФОРМУЛА ИДЕАЛЬНОГО ПРОМПТА" ===== -->
+        <section class="formula" id="formula">
+            <div class="container">
+                <h2 class="section__title">Формула РОЛЬ · КОНТЕКСТ · ЗАДАЧА · ФОРМАТ</h2>
+                <p class="section__subtitle">Четыре компонента, которые превращают «напиши что-нибудь» в точный рабочий инструмент.</p>
+
+                <div class="formula__grid">
+                    <article class="formula-card formula-card--role">
+                        <div class="formula-card__number">01</div>
+                        <h3 class="formula-card__title">РОЛЬ</h3>
+                        <p class="formula-card__desc">Кем должен быть ИИ в этом диалоге. Задаёт экспертизу и стиль мышления.</p>
+                        <div class="formula-card__example">«Ты — опытный SMM-менеджер с 10-летним стажем в IT»</div>
+                    </article>
+
+                    <article class="formula-card formula-card--context">
+                        <div class="formula-card__number">02</div>
+                        <h3 class="formula-card__title">КОНТЕКСТ</h3>
+                        <p class="formula-card__desc">Что происходит, для кого и в каких условиях. Сужает поле до вашей ситуации.</p>
+                        <div class="formula-card__example">«Наш бренд — онлайн-школа для фрилансеров 30-45 лет»</div>
+                    </article>
+
+                    <article class="formula-card formula-card--task">
+                        <div class="formula-card__number">03</div>
+                        <h3 class="formula-card__title">ЗАДАЧА</h3>
+                        <p class="formula-card__desc">Конкретное действие. Одно — одно. Чем точнее, тем лучше результат.</p>
+                        <div class="formula-card__example">«Напиши пост для Telegram о том, как нейросети экономят время»</div>
+                    </article>
+
+                    <article class="formula-card formula-card--format">
+                        <div class="formula-card__number">04</div>
+                        <h3 class="formula-card__title">ФОРМАТ</h3>
+                        <p class="formula-card__desc">Как должен выглядеть результат: объём, структура, стиль, детали.</p>
+                        <div class="formula-card__example">«150-200 слов, 3 абзаца, с эмодзи, CTA в конце»</div>
+                    </article>
+                </div>
+
+                <div class="formula__actions">
+                    <button type="button" class="btn btn-secondary" id="copy-template-btn" aria-label="Скопировать шаблон формулы">
+                        📋 Скопировать шаблон
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "ИНТЕРАКТИВНЫЙ СИМУЛЯТОР" ===== -->
+        <section class="simulator" id="simulator">
+            <div class="container">
+                <h2 class="section__title">Соберите свой промпт</h2>
+                <p class="section__subtitle">Попробуйте прямо сейчас: заполните четыре поля и получите готовый промпт по формуле.</p>
+
+                <div class="simulator__wrapper">
+                    <div class="simulator__header">
+                        <h3 class="simulator__title">🧪 Конструктор промпта</h3>
+                        <span class="simulator__hint">Заполните все 4 поля</span>
+                    </div>
+
+                    <form class="simulator__fields" id="prompt-form" novalidate>
+                        <div class="field">
+                            <label for="role" class="field__label field__label--role">
+                                <span>👤</span> РОЛЬ
+                            </label>
+                            <textarea
+                                id="role"
+                                class="field__input"
+                                placeholder="Ты — опытный SMM-менеджер, который пишет для IT-бизнеса..."
+                                rows="2"
+                            ></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="context" class="field__label field__label--context">
+                                <span>🌍</span> КОНТЕКСТ
+                            </label>
+                            <textarea
+                                id="context"
+                                class="field__input"
+                                placeholder="Наш бренд — онлайн-школа для взрослых, аудитория — фрилансеры 30-45 лет..."
+                                rows="2"
+                            ></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="task" class="field__label field__label--task">
+                                <span>🎯</span> ЗАДАЧА
+                            </label>
+                            <textarea
+                                id="task"
+                                class="field__input"
+                                placeholder="Напиши пост для Telegram о том, как нейросети экономят время..."
+                                rows="2"
+                            ></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="format" class="field__label field__label--format">
+                                <span>📐</span> ФОРМАТ
+                            </label>
+                            <textarea
+                                id="format"
+                                class="field__input"
+                                placeholder="150-200 слов, 3 абзаца, с эмодзи, с призывом к действию в конце..."
+                                rows="2"
+                            ></textarea>
+                        </div>
+                    </form>
+
+                    <div class="simulator__actions">
+                        <button type="button" class="btn btn-primary" id="build-btn" aria-label="Собрать промпт">
+                            ⚡ Собрать промпт
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="copy-result-btn" aria-label="Скопировать готовый промпт">
+                            📋 Скопировать
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="reset-btn" aria-label="Очистить все поля">
+                            🔄 Сбросить
+                        </button>
+                    </div>
+
+                    <div class="simulator__result">
+                        <div class="simulator__result-label">Готовый промпт:</div>
+                        <div
+                            class="simulator__result-box is-empty"
+                            id="result-box"
+                            aria-live="polite"
+                        >Заполните поля и нажмите «Собрать промпт» — здесь появится ваш готовый запрос к ИИ.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "РАЗБОР УРОКА ПО ШАГАМ" ===== -->
+        <section class="lesson-steps">
+            <div class="container">
+                <h2 class="section__title">Как устроен урок внутри</h2>
+                <p class="section__subtitle">15 минут видео + практика — разбито на короткие блоки, чтобы не перегружать и сразу применять.</p>
+
+                <div class="timeline">
+                    <div class="timeline__item">
+                        <div class="timeline__marker">1</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Введение в проблему</h3>
+                                <span class="timeline__duration">⏱ 2 мин</span>
+                            </div>
+                            <p class="timeline__desc">Начинаем с боли: «Писали промпт, а получали воду? Разбираемся, почему так». Зацепка, чтобы включить внимание.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker">2</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Разбор формулы</h3>
+                                <span class="timeline__duration">⏱ 8 мин</span>
+                            </div>
+                            <p class="timeline__desc">Показываем все 4 компонента на одном живом примере. Не абстрактно — а на задаче, знакомой каждому.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker">3</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Примеры из практики</h3>
+                                <span class="timeline__duration">⏱ 5 мин</span>
+                            </div>
+                            <p class="timeline__desc">Три разных кейса: для фрилансера, маркетолога и владельца бизнеса. Чтобы каждый нашёл «свой».</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker">4</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Практическое задание</h3>
+                                <span class="timeline__duration">⏱ 20 мин</span>
+                            </div>
+                            <p class="timeline__desc">Берёте свою реальную рабочую задачу и собираете промпт по формуле. Не учебный пример — ваша задача.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker">5</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Разбор типичных ошибок</h3>
+                                <span class="timeline__duration">⏱ 5 мин</span>
+                            </div>
+                            <p class="timeline__desc">Показываем, где чаще всего ошибаются, и как это исправить. Чтобы вы не наступали на те же грабли.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker">6</div>
+                        <div class="timeline__content">
+                            <div class="timeline__header">
+                                <h3 class="timeline__title">Итоги и домашка</h3>
+                                <span class="timeline__duration">⏱ 2 мин</span>
+                            </div>
+                            <p class="timeline__desc">Короткое резюме + задание на закрепление: применить формулу ещё в трёх рабочих ситуациях до конца недели.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== БЛОК "МЕТОДОЛОГИЧЕСКИЙ КОММЕНТАРИЙ" ===== -->
+        <section class="methodology">
+            <div class="container">
+                <h2 class="section__title">Почему урок построен именно так?</h2>
+                <p class="section__subtitle">Принципы андрагогики в действии — каждый элемент урока имеет методологическое обоснование.</p>
+
+                <div class="methodology__grid">
+                    <article class="methodology-card">
+                        <div class="methodology-card__icon">🎯</div>
+                        <h3 class="methodology-card__title">Проблемно-ориентированный подход</h3>
+                        <p class="methodology-card__text">Начинаем с боли ученика («получаете водянистые ответы?»), а не с теории. Так включается внутренняя мотивация учиться.</p>
+                    </article>
+
+                    <article class="methodology-card">
+                        <div class="methodology-card__icon">🧠</div>
+                        <h3 class="methodology-card__title">Опора на опыт</h3>
+                        <p class="methodology-card__text">Не учим с нуля, а развиваем то, что уже есть. Все уже пробовали нейросети — мы просто структурируем этот опыт.</p>
+                    </article>
+
+                    <article class="methodology-card">
+                        <div class="methodology-card__icon">🛠</div>
+                        <h3 class="methodology-card__title">Сразу в работу</h3>
+                        <p class="methodology-card__text">Задание основано на реальных задачах ученика, а не на абстрактных примерах. Результат виден сразу — и его можно использовать.</p>
+                    </article>
+
+                    <article class="methodology-card">
+                        <div class="methodology-card__icon">⏱</div>
+                        <h3 class="methodology-card__title">Микрообучение</h3>
+                        <p class="methodology-card__text">Урок разбит на короткие блоки (15 мин видео + практика), чтобы не перегружать и удерживать внимание взрослого ученика.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA-БЛОК ===== -->
+        <section class="cta" id="signup">
+            <div class="container">
+                <div class="cta__inner">
+                    <h2 class="cta__title">Понравился подход?</h2>
+                    <p class="cta__subtitle">В курсе 12 таких уроков — каждый решает конкретную рабочую задачу и оставляет вам применимый навык.</p>
+                    <div class="cta__buttons">
+                        <a href="program.html" class="btn btn-primary">Смотреть полную программу</a>
+                        <a href="#" class="btn btn-secondary">Записаться на курс</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer" id="about">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <div class="footer__brand-title">Марина Барышева</div>
+                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы, которые действительно работают.</p>
+                    <div class="footer__socials">
+                        <a href="https://t.me/BarMaVal" class="footer__social" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="VK">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z"/></svg>
+                        </a>
+                        <a href="bariska71@bk.ru" class="footer__social" aria-label="Email">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Контакты</h4>
+                    <ul class="footer__list">
+                        <li><a href="mailto:bariska71@bk.ru" class="footer__link">bariska71@bk.ru</a></li>
+                        <li><a href="https://t.me/BarMaVal" class="footer__link">Telegram: @BarMaVal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Навигация</h4>
+                    <ul class="footer__list">
+                        <li><a href="index.html" class="footer__link">Главная</a></li>
+                        <li><a href="program.html" class="footer__link">Программа</a></li>
+                        <li><a href="lesson.html" class="footer__link">Пример урока</a></li>
+                        <li><a href="#practice" class="footer__link">Практика</a></li>
+                        <li><a href="#about" class="footer__link">Обо мне</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                © 2026. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Всплывающее уведомление "Скопировано" -->
+    <div class="toast" id="toast" role="status" aria-live="polite">✓ Скопировано в буфер</div>
+
+    <script>
+        // ===== ЭФФЕКТ ЧАСТИЦ ЗА КУРСОРОМ =====
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (isTouchDevice || prefersReducedMotion) {
+                canvas.style.display = 'none';
+                return;
+            }
+            
+            const particleColors = ['#FACC15', '#22D3EE', '#A855F7'];
+            const MAX_PARTICLES = 50;
+            const PARTICLE_LIFE = 1000;
+            
+            let particles = [];
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 3 + 2;
+                    this.speedX = (Math.random() - 0.5) * 3;
+                    this.speedY = (Math.random() - 0.5) * 3;
+                    this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+                    this.life = PARTICLE_LIFE;
+                    this.maxLife = PARTICLE_LIFE;
+                    this.born = Date.now();
+                }
+                
+                update() {
+                    const age = Date.now() - this.born;
+                    this.life = this.maxLife - age;
+                    if (this.life <= 0) return false;
+                    
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.speedX *= 0.98;
+                    this.speedY *= 0.98;
+                    return true;
+                }
+                
+                draw() {
+                    const alpha = this.life / this.maxLife;
+                    const currentSize = this.size * alpha;
+                    
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = this.color;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            
+            let lastMouseX = 0;
+            let lastMouseY = 0;
+            let lastSpawnTime = 0;
+            
+            window.addEventListener('mousemove', (e) => {
+                const now = Date.now();
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance > 5 && now - lastSpawnTime > 16) {
+                    if (particles.length < MAX_PARTICLES) {
+                        particles.push(new Particle(e.clientX, e.clientY));
+                    }
+                    lastSpawnTime = now;
+                }
+                
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+            });
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles = particles.filter(p => {
+                    const alive = p.update();
+                    if (alive) p.draw();
+                    return alive;
+                });
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        })();
+
+        // ===== ИНТЕРАКТИВНЫЙ СИМУЛЯТОР ПРОМПТОВ =====
+        (function() {
+            const roleField = document.getElementById('role');
+            const contextField = document.getElementById('context');
+            const taskField = document.getElementById('task');
+            const formatField = document.getElementById('format');
+            const resultBox = document.getElementById('result-box');
+            const buildBtn = document.getElementById('build-btn');
+            const copyResultBtn = document.getElementById('copy-result-btn');
+            const copyTemplateBtn = document.getElementById('copy-template-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const toast = document.getElementById('toast');
+
+            // Шаблон формулы для кнопки "Скопировать шаблон"
+            const TEMPLATE = `РОЛЬ: [Кем должен быть ИИ? Опишите роль и экспертизу]
+
+КОНТЕКСТ: [Для кого/чего? В какой ситуации? Что важно учесть?]
+
+ЗАДАЧА: [Что конкретно нужно сделать? Одно действие — один результат]
+
+ФОРМАТ: [Объём, структура, стиль, детали оформления]`;
+
+            // Показ уведомления "Скопировано"
+            function showToast(message) {
+                toast.textContent = '✓ ' + message;
+                toast.classList.add('is-visible');
+                setTimeout(() => {
+                    toast.classList.remove('is-visible');
+                }, 2000);
+            }
+
+            // Копирование в буфер обмена
+            async function copyToClipboard(text, successMessage) {
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        // Фолбэк для старых браузеров / http
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.style.position = 'fixed';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                    }
+                    showToast(successMessage || 'Скопировано в буфер');
+                } catch (err) {
+                    console.error('Не удалось скопировать:', err);
+                    showToast('Не удалось скопировать');
+                }
+            }
+
+            // Сборка промпта из полей
+            function buildPrompt() {
+                const role = roleField.value.trim();
+                const context = contextField.value.trim();
+                const task = taskField.value.trim();
+                const format = formatField.value.trim();
+
+                // Проверка заполненности
+                if (!role || !context || !task || !format) {
+                    showToast('Заполните все 4 поля');
+                    // Подсвечиваем пустые поля
+                    [roleField, contextField, taskField, formatField].forEach(field => {
+                        if (!field.value.trim()) {
+                            field.style.borderColor = 'var(--neon-red)';
+                            field.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.15)';
+                            setTimeout(() => {
+                                field.style.borderColor = '';
+                                field.style.boxShadow = '';
+                            }, 1500);
+                        }
+                    });
+                    return null;
+                }
+
+                const prompt = `РОЛЬ: ${role}\n\nКОНТЕКСТ: ${context}\n\nЗАДАЧА: ${task}\n\nФОРМАТ: ${format}`;
+                
+                resultBox.textContent = prompt;
+                resultBox.classList.remove('is-empty');
+                resultBox.classList.add('has-content');
+                
+                showToast('Промпт собран');
+                return prompt;
+            }
+
+            // Сброс полей
+            function resetFields() {
+                roleField.value = '';
+                contextField.value = '';
+                taskField.value = '';
+                formatField.value = '';
+                resultBox.textContent = 'Заполните поля и нажмите «Собрать промпт» — здесь появится ваш готовый запрос к ИИ.';
+                resultBox.classList.add('is-empty');
+                resultBox.classList.remove('has-content');
+                showToast('Поля очищены');
+            }
+
+            // Обработчики событий
+            buildBtn.addEventListener('click', buildPrompt);
+            
+            copyResultBtn.addEventListener('click', () => {
+                if (resultBox.classList.contains('is-empty')) {
+                    showToast('Сначала соберите промпт');
+                    return;
+                }
+                copyToClipboard(resultBox.textContent, 'Промпт скопирован');
+            });
+            
+            copyTemplateBtn.addEventListener('click', () => {
+                copyToClipboard(TEMPLATE, 'Шаблон скопирован');
+            });
+            
+            resetBtn.addEventListener('click', resetFields);
+
+            // Сборка промпта по Enter в любом поле (опционально, для удобства)
+            [roleField, contextField, taskField, formatField].forEach(field => {
+                field.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                        e.preventDefault();
+                        buildPrompt();
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
