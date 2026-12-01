@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Методолог и создатель курсов</title>
+    <meta name="description"
+        content="Анна Иванова: методист с экономическим бэкграундом и опытом в EdTech. Автор курса по ИИ для бизнеса.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ai.png">
+
+    <style>
+        /* ===== CSS-ПЕРЕМЕННЫЕ: НЕОНОВАЯ ТЕМА (из исходника) ===== */
+        :root {
+            --color-bg: #0a0a0f;
+            --color-bg-elevated: #0f0f1a;
+            --color-text: #e5e7eb;
+            --color-text-muted: #9ca3af;
+
+            /* Неоновые акценты */
+            --neon-yellow: #FACC15;
+            --neon-cyan: #22D3EE;
+            --neon-purple: #A855F7;
+
+            /* Полупрозрачные версии */
+            --neon-cyan-20: rgba(34, 211, 238, 0.2);
+            --neon-cyan-40: rgba(34, 211, 238, 0.4);
+            --neon-yellow-20: rgba(250, 204, 21, 0.2);
+            --neon-purple-20: rgba(168, 85, 247, 0.2);
+
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            --space-2xl: 96px;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+
+            --container-max: 1200px;
+            --transition: 0.3s ease;
+        }
+
+        /* ===== RESET И БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые неоновые блобы */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: var(--neon-purple);
+            top: -200px;
+            right: -200px;
+        }
+
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: var(--neon-cyan);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-yellow) 0%, #f59e0b 100%);
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.4), 0 0 40px rgba(250, 204, 21, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--neon-cyan-20);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ШАПКА (HEADER) ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            gap: var(--space-md);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav__list {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .nav__link {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width var(--transition);
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .nav__link:hover,
+        .nav__link:focus-visible {
+            color: var(--neon-cyan);
+        }
+
+        .nav__link:hover::after,
+        .nav__link:focus-visible::after {
+            width: 100%;
+        }
+
+        .nav__link--active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+
+        .nav__link--active::after {
+            width: 100%;
+        }
+
+        .nav__cta {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .nav__burger {
+            display: none;
+            width: 32px;
+            height: 32px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav__burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--neon-cyan);
+            border-radius: 2px;
+            transition: all var(--transition);
+            box-shadow: 0 0 6px var(--neon-cyan);
+        }
+
+        /* ===== HERO-БЛОК "ОБО МНЕ" ===== */
+        .about-hero {
+            padding: var(--space-2xl) 0 var(--space-xl);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .about-photo-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background-color: var(--color-bg-elevated);
+            border: 1px solid var(--neon-cyan-20);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.1);
+        }
+
+        .about-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Фильтр для гармоничности с темной темой */
+            filter: grayscale(20%) contrast(110%);
+            transition: all var(--transition);
+        }
+
+        .about-photo-wrapper:hover .about-photo {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        .about-intro h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            background: linear-gradient(135deg, var(--color-text) 0%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-intro p {
+            font-size: 18px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .highlight {
+            color: var(--neon-yellow);
+            font-weight: 600;
+        }
+
+        /* ===== СЕКЦИЯ НАВЫКОВ (CARDS) ===== */
+        .skills-section {
+            padding: var(--space-2xl) 0;
+            background-color: var(--color-bg-elevated);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            text-align: center;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        .skill-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            border-color: var(--neon-cyan-20);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-cyan);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .skill-card:nth-child(2)::before {
+            background: var(--neon-purple);
+        }
+
+        .skill-card:nth-child(3)::before {
+            background: var(--neon-yellow);
+        }
+
+        .skill-card:nth-child(4)::before {
+            background: #10B981;
+        }
+
+        /* Green for Tech */
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            font-size: 32px;
+            margin-bottom: var(--space-sm);
+            display: inline-block;
+        }
+
+        .skill-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--color-text);
+        }
+
+        .skill-desc {
+            font-size: 15px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== TECH STACK BAR ===== */
+        .tech-stack {
+            padding: var(--space-xl) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stack-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .stack-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(34, 211, 238, 0.05);
+            border: 1px solid var(--neon-cyan-20);
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--neon-cyan);
+            font-weight: 500;
+        }
+
+        /* ===== CTA & FOOTER (Reused) ===== */
+        .cta {
+            padding: var(--space-xl) 0;
+        }
+
+        .cta__inner {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(34, 211, 238, 0.15) 100%);
+            border: 1px solid var(--neon-purple-20);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta__title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            color: var(--color-text);
+        }
+
+        .cta__subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta__buttons {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: var(--color-bg-elevated);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer__inner {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer__brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer__brand-text {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            max-width: 320px;
+        }
+
+        .footer__heading {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--neon-cyan);
+        }
+
+        .footer__list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer__link {
+            font-size: 15px;
+            color: var(--color-text-muted);
+            transition: all var(--transition);
+        }
+
+        .footer__link:hover {
+            color: var(--neon-cyan);
+        }
+
+        .footer__bottom {
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(34, 211, 238, 0.1);
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .footer__socials {
+            display: flex;
+            gap: 12px;
+            margin-top: var(--space-sm);
+        }
+
+        .footer__social {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-cyan-20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            color: var(--color-text-muted);
+        }
+
+        .footer__social:hover {
+            background-color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            color: #0a0a0f;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+        }
+
+        .footer__social svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ===== CANVAS ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ===== MEDIA QUERIES ===== */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-photo-wrapper {
+                max-width: 400px;
+                margin: 0 auto var(--space-lg);
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --space-xl: 48px;
+                --space-2xl: 64px;
+            }
+
+            .nav__list,
+            .nav__cta {
+                display: none;
+            }
+
+            .nav__burger {
+                display: flex;
+            }
+
+            .footer__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer__brand-text {
+                margin: 0 auto;
+            }
+
+            .footer__socials {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #particles-canvas {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Canvas для эффекта частиц -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== ШАПКА (HEADER) ===== -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">Методолог / Марина</a>
+            <nav class="nav" aria-label="Главная навигация">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Главная</a></li>
+                    <li><a href="program.html" class="nav__link">Программа</a></li>
+                    <li><a href="lesson.html" class="nav__link">Пример урока</a></li>
+                    <li><a href="practice.html" class="nav__link">Практика</a></li>
+                    <li><a href="about.html" class="nav__link nav__link--active" aria-current="page">Обо мне</a></li>
+                </ul>
+                <a href="https://t.me/BarMaVal" class="btn btn-primary nav__cta">Записаться</a>
+                <button class="nav__burger" aria-label="Открыть меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO-БЛОК ОБО МНЕ ===== -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-photo-wrapper">
+                        <!-- 
+                            ВАЖНО: Замените src ниже на путь к вашей реальной фотографии.
+                            Рекомендуется фото вертикальное или квадратное, хорошего качества.
+                        -->
+                        <img src="i.jpg" alt="Марина Барышева, методолог" class="about-photo">
+                    </div>
+
+                    <div class="about-intro">
+                        <h1>Не просто методист,<br>а архитектор смыслов</h1>
+                        <p>
+                            Привет! Меня зовут Марина. Я создаю образовательные продукты, которые работают на результат,
+                            а
+                            не просто «для галочки».
+                        </p>
+                        <p>
+                            Мой подход строится на стыке трех дисциплин: <span class="highlight">педагогики</span>,
+                            чтобы было понятно; <span class="highlight">экономики</span>, чтобы было выгодно; и <span
+                                class="highlight">технологий</span>, чтобы было современно.
+                        </p>
+                        <p>
+                            Сейчас я фокусируюсь на взрослом обучении (Andragogy) и интеграции ИИ в рабочие процессы.
+                            Моя цель — помочь специалистам переложить рутину на нейросети и освободить время для
+                            стратегических задач.
+                        </p>
+                        <div style="margin-top: var(--space-lg);">
+                            <a href="https://t.me/BarMaVal" class="btn btn-primary">Связаться со мной</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ МОИХ ПРИНЦИПОВ (SKILLS) ===== -->
+        <section class="skills-section">
+            <div class="container">
+                <h2 class="section-title">Почему мои курсы работают</h2>
+                <p class="section-subtitle">Четыре столпа моей методологии, основанные на реальном опыте, а не теории из
+                    учебников.</p>
+
+                <div class="skills-grid">
+
+                    <!-- Карточка 1: Феномен простоты -->
+                    <article class="skill-card">
+                        <div class="skill-icon">💎</div>
+                        <h3 class="skill-title">Феномен простоты</h3>
+                        <p class="skill-desc">
+                            У меня есть уникальный бэкграунд: я учила программированию детей 11–16 лет. Если я могу
+                            объяснить циклы и алгоритмы подростку так, чтобы он их полюбил — значит, со взрослой
+                            аудиторией я работаю ювелирно точно. Это доказывает мое глубокое понимание педагогического
+                            дизайна.
+                        </p>
+                    </article>
+
+                    <!-- Карточка 2: Создатель контента -->
+                    <article class="skill-card">
+                        <div class="skill-icon">🏗</div>
+                        <h3 class="skill-title">Full-stack методист</h3>
+                        <p class="skill-desc">
+                            Я не просто провожу вебинары. Я проектирую учебные программы с нуля: придумываю задачи,
+                            структуру, логику курса. Мой опыт создания учебных программ для детей трансформировался в
+                            умение строить четкие и понятные треки обучения для взрослых профессионалов.
+                        </p>
+                    </article>
+
+                    <!-- Карточка 3: Экономическое мышление -->
+                    <article class="skill-card">
+                        <div class="skill-icon">📈</div>
+                        <h3 class="skill-title">Обучение = ROI</h3>
+                        <p class="skill-desc">
+                            У меня высшее экономическое образование. Я понимаю, что бизнес учит сотрудников не ради
+                            процесса, а ради прибыли. Мой курс по ИИ построен не на хайпе, а на реальной оптимизации
+                            бизнес-процессов. Каждое задание окупает время, затраченное на его выполнение.
+                        </p>
+                    </article>
+
+                    <!-- Карточка 4: Tech-savvy -->
+                    <article class="skill-card">
+                        <div class="skill-icon">⚡</div>
+                        <h3 class="skill-title">На языке разработчиков</h3>
+                        <p class="skill-desc">
+                            Я не теоретик. Я использую Python, No-Code инструменты (Tilda), GitHub и нейросети
+                            ежедневно. Я создаю образовательную среду сама и говорю с техническими специалистами на
+                            одном языке, что критически важно при разработке IT-продуктов.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TECH STACK ===== -->
+        <section class="tech-stack">
+            <div class="container">
+                <p
+                    style="text-align: center; color: var(--color-text-muted); margin-bottom: var(--space-md); font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em;">
+                    Инструменты, которые я использую</p>
+                <div class="stack-list">
+                    <span class="stack-item">Python</span>
+                    <!-- <span class="stack-item">LMS Platforms</span> -->
+                    <span class="stack-item">Tilda / No-Code</span>
+                    <span class="stack-item">GitHub</span>
+                    <span class="stack-item">LLM Prompts</span>
+                    <span class="stack-item">Instructional Design</span>
+                    <span class="stack-item">Data Analysis</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA-БЛОК ===== -->
+        <section class="cta" id="contact">
+            <div class="container">
+                <div class="cta__inner">
+                    <h2 class="cta__title">Давайте создадим сильный продукт вместе</h2>
+                    <p class="cta__subtitle">Ищу проекты в EdTech, где нужны системный подход, любовь к людям и
+                        понимание технологий.</p>
+                    <div class="cta__buttons">
+                        <a href="mailto:bariska71@bk.ru" class="btn btn-primary">Написать мне</a>
+                        <a href="Барышева Марина Валентиновна.pdf" class="btn btn-secondary">Скачать резюме (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <div class="footer__brand-title">Марина Барышева</div>
+                    <p class="footer__brand-text">Методолог образовательного контента. Превращаю сложные знания в
+                        навыки.</p>
+                    <div class="footer__socials">
+                        <a href="https://t.me/BarMaVal" class="footer__social" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="VK">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:bariska71@bk.ru" class="footer__social" aria-label="Email">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Контакты</h4>
+                    <ul class="footer__list">
+                        <li><a href="mailto:bariska71@bk.ru" class="footer__link">bariska71@bk.ru</a></li>
+                        <li><a href="https://t.me/BarMaVal" class="footer__link">Telegram @BarMaVal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__column">
+                    <h4 class="footer__heading">Навигация</h4>
+                    <ul class="footer__list">
+                        <li><a href="index.html" class="footer__link">Главная</a></li>
+                        <li><a href="program.html" class="footer__link">Программа</a></li>
+                        <li><a href="lesson.html" class="footer__link">Пример урока</a></li>
+                        <li><a href="about.html" class="footer__link">Обо мне</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                © 2026. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== ЭФФЕКТ ЧАСТИЦ ЗА КУРСОРОМ (тот же скрипт) =====
+        (function () {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (isTouchDevice || prefersReducedMotion) {
+                canvas.style.display = 'none';
+                return;
+            }
+
+            const particleColors = ['#FACC15', '#22D3EE', '#A855F7'];
+            const MAX_PARTICLES = 50;
+            const PARTICLE_LIFE = 1000;
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Particle {
+                constructor(x, y) {
+                    this.x = x; this.y = y;
+                    this.size = Math.random() * 3 + 2;
+                    this.speedX = (Math.random() - 0.5) * 3;
+                    this.speedY = (Math.random() - 0.5) * 3;
+                    this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+                    this.life = PARTICLE_LIFE;
+                    this.maxLife = PARTICLE_LIFE;
+                    this.born = Date.now();
+                }
+                update() {
+                    const age = Date.now() - this.born;
+                    this.life = this.maxLife - age;
+                    if (this.life <= 0) return false;
+                    this.x += this.speedX; this.y += this.speedY;
+                    this.speedX *= 0.98; this.speedY *= 0.98;
+                    return true;
+                }
+                draw() {
+                    const alpha = this.life / this.maxLife;
+                    const currentSize = this.size * alpha;
+                    ctx.save(); ctx.globalAlpha = alpha;
+                    ctx.shadowBlur = 15; ctx.shadowColor = this.color;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath(); ctx.arc(this.x, this.y, currentSize, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            let lastMouseX = 0, lastMouseY = 0, lastSpawnTime = 0;
+            window.addEventListener('mousemove', (e) => {
+                const now = Date.now();
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance > 5 && now - lastSpawnTime > 16) {
+                    if (particles.length < MAX_PARTICLES) particles.push(new Particle(e.clientX, e.clientY));
+                    lastSpawnTime = now;
+                }
+                lastMouseX = e.clientX; lastMouseY = e.clientY;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles = particles.filter(p => { const alive = p.update(); if (alive) p.draw(); return alive; });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+
+</body>
+
+</html>

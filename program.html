@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Программа курса — Нейросети для работы и бизнеса</title>
-    <meta name="description" content="Программа курса по нейросетям: 3 недели, 12 уроков, 80% практики. От первых шагов до полной автоматизации рабочих процессов.">
+    <meta name="description"
+        content="Программа курса по нейросетям: 3 недели, 12 уроков, 80% практики. От первых шагов до полной автоматизации рабочих процессов.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="ai.png">
-    
+
     <style>
         /* ===== CSS-ПЕРЕМЕННЫЕ: НЕОНОВАЯ ТЕМА ===== */
         :root {
@@ -17,18 +19,18 @@
             --color-bg-elevated: #0f0f1a;
             --color-text: #e5e7eb;
             --color-text-muted: #9ca3af;
-            
+
             /* Неоновые акценты */
             --neon-yellow: #FACC15;
             --neon-cyan: #22D3EE;
             --neon-purple: #A855F7;
-            
+
             /* Полупрозрачные версии */
             --neon-cyan-20: rgba(34, 211, 238, 0.2);
             --neon-cyan-40: rgba(34, 211, 238, 0.4);
             --neon-yellow-20: rgba(250, 204, 21, 0.2);
             --neon-purple-20: rgba(168, 85, 247, 0.2);
-            
+
             --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
             --space-xs: 8px;
@@ -96,7 +98,8 @@
             left: -150px;
         }
 
-        img, svg {
+        img,
+        svg {
             max-width: 100%;
             display: block;
         }
@@ -1017,6 +1020,7 @@
 
         /* Отключение анимаций для prefers-reduced-motion */
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -1031,6 +1035,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Canvas для эффекта частиц -->
@@ -1039,16 +1044,17 @@
     <!-- ===== ШАПКА (HEADER) ===== -->
     <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">Методолог / Анна</a>
+            <a href="index.html" class="logo">Методолог / Марина</a>
             <nav class="nav" aria-label="Главная навигация">
                 <ul class="nav__list">
                     <li><a href="index.html" class="nav__link">Главная</a></li>
-                    <li><a href="program.html" class="nav__link nav__link--active" aria-current="page">Программа</a></li>
+                    <li><a href="program.html" class="nav__link nav__link--active" aria-current="page">Программа</a>
+                    </li>
                     <li><a href="lesson.html" class="nav__link">Пример урока</a></li>
                     <li><a href="#practice" class="nav__link">Практика</a></li>
                     <li><a href="#about" class="nav__link">Обо мне</a></li>
                 </ul>
-                <a href="#signup" class="btn btn-primary nav__cta">Записаться</a>
+                <a href="https://t.me/BarMaVal" class="btn btn-primary nav__cta">Записаться</a>
                 <button class="nav__burger" aria-label="Открыть меню">
                     <span></span><span></span><span></span>
                 </button>
@@ -1062,9 +1068,11 @@
         <section class="program-hero">
             <div class="container">
                 <h1 class="program-hero__title">Программа курса</h1>
-                <p class="program-hero__tagline">3 недели · 12 уроков · 80% практики · Результат с первого занятия</p>
+                <p class="program-hero__tagline">4 недели · 12 уроков · 80% практики · Результат с первого занятия</p>
                 <p class="program-hero__description">
-                    Курс для фрилансеров, маркетологов и владельцев малого бизнеса, которые хотят перестать тонуть в рутине и начать использовать нейросети как полноценного рабочего ассистента. Формат — короткие видеоуроки + практические задания на реальных рабочих задачах.
+                    Курс для фрилансеров, маркетологов и владельцев малого бизнеса, которые хотят перестать тонуть в
+                    рутине и начать использовать нейросети как полноценного рабочего ассистента. Формат — короткие
+                    видеоуроки + практические задания на реальных рабочих задачах.
                 </p>
 
                 <!-- Бейджи параметров курса -->
@@ -1097,31 +1105,36 @@
         <section class="principles">
             <div class="container">
                 <h2 class="section__title">Как построено обучение</h2>
-                <p class="section__subtitle">Четыре методологических принципа, которые делают курс рабочим, а не просто «информационным».</p>
+                <p class="section__subtitle">Четыре методологических принципа, которые делают курс рабочим, а не просто
+                    «информационным».</p>
 
                 <div class="principles__grid">
                     <article class="principle">
                         <div class="principle__icon">🎯</div>
                         <h3 class="principle__title">От задачи к инструменту</h3>
-                        <p class="principle__text">Каждый модуль решает конкретную рабочую проблему — а не «знакомит с технологией ради знакомства».</p>
+                        <p class="principle__text">Каждый модуль решает конкретную рабочую проблему — а не «знакомит с
+                            технологией ради знакомства».</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">🧱</div>
                         <h3 class="principle__title">От простого к сложному</h3>
-                        <p class="principle__text">Сначала — база и первые победы, потом продвинутые техники и интеграции. Без шока и перегруза.</p>
+                        <p class="principle__text">Сначала — база и первые победы, потом продвинутые техники и
+                            интеграции. Без шока и перегруза.</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">🛠</div>
                         <h3 class="principle__title">Сразу в работу</h3>
-                        <p class="principle__text">Каждое задание — это реальная задача из вашей работы. Никаких абстрактных «придумайте промпт».</p>
+                        <p class="principle__text">Каждое задание — это реальная задача из вашей работы. Никаких
+                            абстрактных «придумайте промпт».</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">🔄</div>
                         <h3 class="principle__title">Спираль обучения</h3>
-                        <p class="principle__text">Возвращаемся к пройденным темам и углубляем их — так знания закрепляются, а не выветриваются.</p>
+                        <p class="principle__text">Возвращаемся к пройденным темам и углубляем их — так знания
+                            закрепляются, а не выветриваются.</p>
                     </article>
                 </div>
             </div>
@@ -1131,7 +1144,8 @@
         <section class="modules" id="modules">
             <div class="container">
                 <h2 class="section__title">Модули курса</h2>
-                <p class="section__subtitle">Четыре модуля, каждый из которых закрывает свою рабочую задачу. Нажмите на модуль, чтобы увидеть уроки.</p>
+                <p class="section__subtitle">Четыре модуля, каждый из которых закрывает свою рабочую задачу. Нажмите на
+                    модуль, чтобы увидеть уроки.</p>
 
                 <div class="modules__list" role="list">
 
@@ -1141,7 +1155,8 @@
                             <span class="module__number">01</span>
                             <div class="module__info">
                                 <h3 class="module__title">Нейросети: с чего начать и не бояться</h3>
-                                <p class="module__goal">Снять страх перед ИИ и понять, где он реально полезен именно вам.</p>
+                                <p class="module__goal">Снять страх перед ИИ и понять, где он реально полезен именно
+                                    вам.</p>
                                 <div class="module__meta">
                                     <span class="module__meta-item">📘 1 неделя</span>
                                     <span class="module__meta-item">🎥 3 урока</span>
@@ -1149,7 +1164,8 @@
                                 </div>
                             </div>
                             <span class="module__arrow" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </span>
@@ -1160,8 +1176,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">1.1</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Что умеют нейросети в 2026 году (и чего не умеют)</h4>
-                                            <p class="lesson__description">Обзор возможностей и ограничений: чтобы не ждать от ИИ магии, но и не недооценивать его.</p>
+                                            <h4 class="lesson__title">Что умеют нейросети в 2026 году (и чего не умеют)
+                                            </h4>
+                                            <p class="lesson__description">Обзор возможностей и ограничений: чтобы не
+                                                ждать от ИИ магии, но и не недооценивать его.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 10 мин</span>
@@ -1170,8 +1188,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">1.2</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Регистрация и первый диалог: находим ваш личный сценарий использования</h4>
-                                            <p class="lesson__description">Разбираемся в интерфейсах и определяем, какую именно задачу ИИ закроет у вас в первую очередь.</p>
+                                            <h4 class="lesson__title">Регистрация и первый диалог: находим ваш личный
+                                                сценарий использования</h4>
+                                            <p class="lesson__description">Разбираемся в интерфейсах и определяем, какую
+                                                именно задачу ИИ закроет у вас в первую очередь.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--text">📄 Текст · 5 мин</span>
@@ -1181,8 +1201,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">1.3</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Задание: автоматизируйте одну свою рутинную задачу за вечер</h4>
-                                            <p class="lesson__description">Первая маленькая победа — чтобы почувствовать вкус и закрепить навык на практике.</p>
+                                            <h4 class="lesson__title">Задание: автоматизируйте одну свою рутинную задачу
+                                                за вечер</h4>
+                                            <p class="lesson__description">Первая маленькая победа — чтобы почувствовать
+                                                вкус и закрепить навык на практике.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--practice">🛠 Практика · 30 мин</span>
@@ -1199,7 +1221,8 @@
                             <span class="module__number">02</span>
                             <div class="module__info">
                                 <h3 class="module__title">Искусство промптов: как говорить с ИИ, чтобы он понимал</h3>
-                                <p class="module__goal">Освоить формулу идеального запроса и перестать получать «водянистые» ответы.</p>
+                                <p class="module__goal">Освоить формулу идеального запроса и перестать получать
+                                    «водянистые» ответы.</p>
                                 <div class="module__meta">
                                     <span class="module__meta-item">📗 1 неделя</span>
                                     <span class="module__meta-item">🎥 3 урока</span>
@@ -1207,7 +1230,8 @@
                                 </div>
                             </div>
                             <span class="module__arrow" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </span>
@@ -1219,7 +1243,8 @@
                                         <span class="lesson__number">2.1</span>
                                         <div class="lesson__info">
                                             <h4 class="lesson__title">Формула РОЛЬ-КОНТЕКСТ-ЗАДАЧА-ФОРМАТ</h4>
-                                            <p class="lesson__description">Универсальная структура запроса, которая работает в 90% случаев — от писем до аналитики.</p>
+                                            <p class="lesson__description">Универсальная структура запроса, которая
+                                                работает в 90% случаев — от писем до аналитики.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 15 мин</span>
@@ -1229,7 +1254,8 @@
                                         <span class="lesson__number">2.2</span>
                                         <div class="lesson__info">
                                             <h4 class="lesson__title">10 шаблонов промптов для разных задач</h4>
-                                            <p class="lesson__description">Готовые формулы под типовые рабочие ситуации: тексты, таблицы, идеи, анализ.</p>
+                                            <p class="lesson__description">Готовые формулы под типовые рабочие ситуации:
+                                                тексты, таблицы, идеи, анализ.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 10 мин</span>
@@ -1239,8 +1265,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">2.3</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Переделайте 3 своих рабочих запроса по новой формуле</h4>
-                                            <p class="lesson__description">Берём ваши реальные промпты, разбираем и собираем заново — чтобы увидеть разницу.</p>
+                                            <h4 class="lesson__title">Переделайте 3 своих рабочих запроса по новой
+                                                формуле</h4>
+                                            <p class="lesson__description">Берём ваши реальные промпты, разбираем и
+                                                собираем заново — чтобы увидеть разницу.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--practice">🛠 Практика · 40 мин</span>
@@ -1257,7 +1285,8 @@
                             <span class="module__number">03</span>
                             <div class="module__info">
                                 <h3 class="module__title">ИИ-ассистент под ваш бизнес</h3>
-                                <p class="module__goal">Настроить персонального ИИ-помощника, который работает в вашем тоне и стиле.</p>
+                                <p class="module__goal">Настроить персонального ИИ-помощника, который работает в вашем
+                                    тоне и стиле.</p>
                                 <div class="module__meta">
                                     <span class="module__meta-item">📙 1 неделя</span>
                                     <span class="module__meta-item">🎥 3 урока</span>
@@ -1265,7 +1294,8 @@
                                 </div>
                             </div>
                             <span class="module__arrow" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </span>
@@ -1276,8 +1306,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">3.1</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Создание системных промптов и кастомных инструкций</h4>
-                                            <p class="lesson__description">Как «прошить» в ИИ вашу экспертизу, стиль и правила работы — чтобы не повторять одно и то же.</p>
+                                            <h4 class="lesson__title">Создание системных промптов и кастомных инструкций
+                                            </h4>
+                                            <p class="lesson__description">Как «прошить» в ИИ вашу экспертизу, стиль и
+                                                правила работы — чтобы не повторять одно и то же.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 15 мин</span>
@@ -1287,7 +1319,8 @@
                                         <span class="lesson__number">3.2</span>
                                         <div class="lesson__info">
                                             <h4 class="lesson__title">Обучаем ИИ вашему тону голоса на примерах</h4>
-                                            <p class="lesson__description">Показываем ИИ ваши тексты — и он начинает писать «как вы». Разбираем на практике.</p>
+                                            <p class="lesson__description">Показываем ИИ ваши тексты — и он начинает
+                                                писать «как вы». Разбираем на практике.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 10 мин</span>
@@ -1297,8 +1330,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">3.3</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Собираем своего первого ИИ-ассистента для реальной задачи</h4>
-                                            <p class="lesson__description">Финальная сборка: ваш персональный ассистент готов к работе в ежедневных задачах.</p>
+                                            <h4 class="lesson__title">Собираем своего первого ИИ-ассистента для реальной
+                                                задачи</h4>
+                                            <p class="lesson__description">Финальная сборка: ваш персональный ассистент
+                                                готов к работе в ежедневных задачах.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--practice">🛠 Практика · 45 мин</span>
@@ -1315,7 +1350,8 @@
                             <span class="module__number">04</span>
                             <div class="module__info">
                                 <h3 class="module__title">Автоматизация и интеграция в работу</h3>
-                                <p class="module__goal">Встроить нейросети в ежедневные рабочие процессы и экономить 10+ часов в неделю.</p>
+                                <p class="module__goal">Встроить нейросети в ежедневные рабочие процессы и экономить 10+
+                                    часов в неделю.</p>
                                 <div class="module__meta">
                                     <span class="module__meta-item">📕 1 неделя</span>
                                     <span class="module__meta-item">🎥 3 урока</span>
@@ -1323,7 +1359,8 @@
                                 </div>
                             </div>
                             <span class="module__arrow" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </span>
@@ -1334,8 +1371,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">4.1</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Обзор инструментов: ChatGPT, Claude, Gemini, Midjourney, Perplexity</h4>
-                                            <p class="lesson__description">Кто для чего хорош, где сильные стороны, а где — ограничения. Чтобы выбирать осознанно.</p>
+                                            <h4 class="lesson__title">Обзор инструментов: ChatGPT, Claude, Gemini,
+                                                Midjourney, Perplexity</h4>
+                                            <p class="lesson__description">Кто для чего хорош, где сильные стороны, а
+                                                где — ограничения. Чтобы выбирать осознанно.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 15 мин</span>
@@ -1344,8 +1383,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">4.2</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Цепочки задач: как связать несколько ИИ в рабочий процесс</h4>
-                                            <p class="lesson__description">Превращаем разрозненные инструменты в конвейер, который работает на вас.</p>
+                                            <h4 class="lesson__title">Цепочки задач: как связать несколько ИИ в рабочий
+                                                процесс</h4>
+                                            <p class="lesson__description">Превращаем разрозненные инструменты в
+                                                конвейер, который работает на вас.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--video">🎥 Видео · 20 мин</span>
@@ -1355,8 +1396,10 @@
                                     <li class="lesson">
                                         <span class="lesson__number">4.3</span>
                                         <div class="lesson__info">
-                                            <h4 class="lesson__title">Итоговый проект: автоматизируйте свой рабочий день полностью</h4>
-                                            <p class="lesson__description">Финальная работа: вы выстраиваете полную систему автоматизации под свои задачи.</p>
+                                            <h4 class="lesson__title">Итоговый проект: автоматизируйте свой рабочий день
+                                                полностью</h4>
+                                            <p class="lesson__description">Финальная работа: вы выстраиваете полную
+                                                систему автоматизации под свои задачи.</p>
                                         </div>
                                         <div class="lesson__format">
                                             <span class="format-tag format-tag--practice">🛠 Практика · 60 мин</span>
@@ -1375,7 +1418,8 @@
         <section class="results">
             <div class="container">
                 <h2 class="section__title">Что вы заберёте с курса</h2>
-                <p class="section__subtitle">Конкретные материалы и навыки, которые останутся с вами после окончания.</p>
+                <p class="section__subtitle">Конкретные материалы и навыки, которые останутся с вами после окончания.
+                </p>
 
                 <ul class="results__list">
                     <li class="results__item">
@@ -1406,25 +1450,29 @@
         <section class="support">
             <div class="container">
                 <h2 class="section__title">Вы не останетесь одни</h2>
-                <p class="section__subtitle">Взрослые учатся лучше, когда есть поддержка. Поэтому мы продумали её на каждом этапе.</p>
+                <p class="section__subtitle">Взрослые учатся лучше, когда есть поддержка. Поэтому мы продумали её на
+                    каждом этапе.</p>
 
                 <div class="support__grid">
                     <article class="support-card">
                         <div class="support-card__icon">💬</div>
                         <h3 class="support-card__title">Чат с куратором</h3>
-                        <p class="support-card__text">Ответы на ваши вопросы в течение 24 часов. Никаких «подождите до следующего урока».</p>
+                        <p class="support-card__text">Ответы на ваши вопросы в течение 24 часов. Никаких «подождите до
+                            следующего урока».</p>
                     </article>
 
                     <article class="support-card">
                         <div class="support-card__icon">🎥</div>
                         <h3 class="support-card__title">Еженедельные Q&A-встречи</h3>
-                        <p class="support-card__text">Разбор сложных случаев и ваших реальных задач в прямом эфире с методологом.</p>
+                        <p class="support-card__text">Разбор сложных случаев и ваших реальных задач в прямом эфире с
+                            методологом.</p>
                     </article>
 
                     <article class="support-card">
                         <div class="support-card__icon">👥</div>
                         <h3 class="support-card__title">Закрытое сообщество</h3>
-                        <p class="support-card__text">Нетворкинг и обмен опытом с другими учениками — часто именно здесь рождаются лучшие идеи.</p>
+                        <p class="support-card__text">Нетворкинг и обмен опытом с другими учениками — часто именно здесь
+                            рождаются лучшие идеи.</p>
                     </article>
                 </div>
             </div>
@@ -1435,9 +1483,10 @@
             <div class="container">
                 <div class="cta__inner">
                     <h2 class="cta__title">Готовы начать трансформацию своей работы?</h2>
-                    <p class="cta__subtitle">Старт следующего потока — скоро. Количество мест ограничено, чтобы куратор успевал работать с каждым.</p>
+                    <p class="cta__subtitle">Старт следующего потока — скоро. Количество мест ограничено, чтобы куратор
+                        успевал работать с каждым.</p>
                     <div class="cta__buttons">
-                        <a href="#" class="btn btn-primary">Записаться на курс</a>
+                        <a href="https://t.me/BarMaVal" class="btn btn-primary">Записаться на курс</a>
                         <a href="#" class="btn btn-secondary">Скачать программу в PDF</a>
                     </div>
                 </div>
@@ -1451,17 +1500,27 @@
         <div class="container">
             <div class="footer__inner">
                 <div class="footer__brand">
-                    <div class="footer__brand-title">Анна Иванова</div>
-                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы, которые действительно работают.</p>
+                    <div class="footer__brand-title">Марина Барышева</div>
+                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы,
+                        которые действительно работают.</p>
                     <div class="footer__socials">
                         <a href="https://t.me/BarMaVal" class="footer__social" aria-label="Telegram">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z" />
+                            </svg>
                         </a>
                         <a href="#" class="footer__social" aria-label="VK">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z" />
+                            </svg>
                         </a>
                         <a href="bariska71@bk.ru" class="footer__social" aria-label="Email">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -1494,41 +1553,41 @@
 
     <script>
         // ===== ЭФФЕКТ ЧАСТИЦ ЗА КУРСОРОМ =====
-        (function() {
+        (function () {
             const canvas = document.getElementById('particles-canvas');
             const ctx = canvas.getContext('2d');
-            
+
             // Проверка на touch-устройства
             const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-            
+
             // Проверка prefers-reduced-motion
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            
+
             // Отключаем эффект на touch-устройствах или при prefers-reduced-motion
             if (isTouchDevice || prefersReducedMotion) {
                 canvas.style.display = 'none';
                 return;
             }
-            
+
             // Цвета частиц
             const particleColors = ['#FACC15', '#22D3EE', '#A855F7'];
-            
+
             // Настройки
             const MAX_PARTICLES = 50;
             const PARTICLE_LIFE = 1000; // мс
-            
+
             // Массив частиц
             let particles = [];
-            
+
             // Resize canvas
             function resizeCanvas() {
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
             }
-            
+
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
-            
+
             // Класс частицы
             class Particle {
                 constructor(x, y) {
@@ -1542,54 +1601,54 @@
                     this.maxLife = PARTICLE_LIFE;
                     this.born = Date.now();
                 }
-                
+
                 update() {
                     const age = Date.now() - this.born;
                     this.life = this.maxLife - age;
-                    
+
                     if (this.life <= 0) return false;
-                    
+
                     this.x += this.speedX;
                     this.y += this.speedY;
-                    
+
                     // Затухание скорости
                     this.speedX *= 0.98;
                     this.speedY *= 0.98;
-                    
+
                     return true;
                 }
-                
+
                 draw() {
                     const alpha = this.life / this.maxLife;
                     const currentSize = this.size * alpha;
-                    
+
                     ctx.save();
                     ctx.globalAlpha = alpha;
-                    
+
                     // Glow эффект
                     ctx.shadowBlur = 15;
                     ctx.shadowColor = this.color;
-                    
+
                     ctx.fillStyle = this.color;
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
                     ctx.fill();
-                    
+
                     ctx.restore();
                 }
             }
-            
+
             // Создание частиц при движении мыши
             let lastMouseX = 0;
             let lastMouseY = 0;
             let lastSpawnTime = 0;
-            
+
             window.addEventListener('mousemove', (e) => {
                 const now = Date.now();
                 const dx = e.clientX - lastMouseX;
                 const dy = e.clientY - lastMouseY;
                 const distance = Math.sqrt(dx * dx + dy * dy);
-                
+
                 // Создаём частицы только если мышь двигается достаточно быстро
                 if (distance > 5 && now - lastSpawnTime > 16) {
                     if (particles.length < MAX_PARTICLES) {
@@ -1597,70 +1656,70 @@
                     }
                     lastSpawnTime = now;
                 }
-                
+
                 lastMouseX = e.clientX;
                 lastMouseY = e.clientY;
             });
-            
+
             // Анимационный цикл
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
+
                 // Обновляем и рисуем частицы
                 particles = particles.filter(p => {
                     const alive = p.update();
                     if (alive) p.draw();
                     return alive;
                 });
-                
+
                 requestAnimationFrame(animate);
             }
-            
+
             animate();
         })();
 
         // ===== АККОРДЕОН МОДУЛЕЙ =====
-        (function() {
+        (function () {
             const modules = document.querySelectorAll('[data-module]');
-            
+
             // Функция открытия модуля
             function openModule(module) {
                 const header = module.querySelector('.module__header');
                 const content = module.querySelector('.module__content');
-                
+
                 module.classList.add('is-open');
                 header.setAttribute('aria-expanded', 'true');
-                
+
                 // Вычисляем реальную высоту контента для плавной анимации
                 content.style.maxHeight = content.scrollHeight + 'px';
             }
-            
+
             // Функция закрытия модуля
             function closeModule(module) {
                 const header = module.querySelector('.module__header');
                 const content = module.querySelector('.module__content');
-                
+
                 module.classList.remove('is-open');
                 header.setAttribute('aria-expanded', 'false');
                 content.style.maxHeight = '0';
             }
-            
+
             // Обработчики кликов
             modules.forEach(module => {
                 const header = module.querySelector('.module__header');
-                
+
                 header.addEventListener('click', () => {
                     const isOpen = module.classList.contains('is-open');
-                    
+
                     // Закрываем все модули
                     modules.forEach(m => closeModule(m));
-                    
+
                     // Если текущий был закрыт — открываем его
                     if (!isOpen) {
                         openModule(module);
                     }
                 });
-                
+
                 // Поддержка клавиатуры (Enter и Space)
                 header.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -1669,7 +1728,7 @@
                     }
                 });
             });
-            
+
             // Инициализация: первый модуль открыт по умолчанию
             // Нужно дождаться рендера, чтобы правильно посчитать высоту
             window.addEventListener('load', () => {
@@ -1679,7 +1738,7 @@
                     content.style.maxHeight = content.scrollHeight + 'px';
                 }
             });
-            
+
             // Пересчёт высоты при изменении размера окна (на случай переносов текста)
             let resizeTimeout;
             window.addEventListener('resize', () => {
@@ -1697,4 +1756,5 @@
     </script>
 
 </body>
+
 </html>

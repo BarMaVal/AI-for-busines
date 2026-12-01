@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Нейросети для работы и бизнеса — курс методолога</title>
-    <meta name="description" content="Практический курс по нейросетям для профессионалов. Автоматизируйте рутину и экономьте до 10 часов в неделю без программирования.">
+    <meta name="description"
+        content="Практический курс по нейросетям для профессионалов. Автоматизируйте рутину и экономьте до 10 часов в неделю без программирования.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,18 +19,18 @@
             --color-bg-elevated: #0f0f1a;
             --color-text: #e5e7eb;
             --color-text-muted: #9ca3af;
-            
+
             /* Неоновые акценты */
             --neon-yellow: #FACC15;
             --neon-cyan: #22D3EE;
             --neon-purple: #A855F7;
-            
+
             /* Полупрозрачные версии для рамок */
             --neon-cyan-20: rgba(34, 211, 238, 0.2);
             --neon-cyan-40: rgba(34, 211, 238, 0.4);
             --neon-yellow-20: rgba(250, 204, 21, 0.2);
             --neon-purple-20: rgba(168, 85, 247, 0.2);
-            
+
             --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
             --space-xs: 8px;
@@ -96,7 +98,8 @@
             left: -150px;
         }
 
-        img, svg {
+        img,
+        svg {
             max-width: 100%;
             display: block;
         }
@@ -308,6 +311,7 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -431,8 +435,15 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
         }
 
         /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
@@ -886,7 +897,7 @@
             .nav__cta {
                 display: none;
             }
-        
+
             .nav__burger {
                 display: flex;
             }
@@ -934,6 +945,7 @@
 
         /* Отключение анимаций для пользователей с prefers-reduced-motion */
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -948,6 +960,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Canvas для эффекта частиц -->
@@ -966,7 +979,7 @@
                     <li><a href="about.html" class="nav__link">Обо мне</a></li>
                 </ul>
                 <a href="https://t.me/BarMaVal" class="btn btn-primary nav__cta">Записаться</a>
-                
+
                 <!-- Мобильное меню -->
                 <div class="nav__mobile" id="mobile-menu" aria-hidden="true">
                     <ul class="nav__mobile-list">
@@ -978,8 +991,9 @@
                         <li><a href="https://t.me/BarMaVal" class="btn btn-primary nav__mobile-cta">Записаться</a></li>
                     </ul>
                 </div>
-                
-                <button class="nav__burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+
+                <button class="nav__burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false"
+                    aria-controls="mobile-menu">
                     <span></span><span></span><span></span>
                 </button>
             </nav>
@@ -996,7 +1010,8 @@
                         Освой ИИ-ассистентов за 3 недели и <span class="accent">делегируй им рутину</span>
                     </h1>
                     <p class="hero__subtitle">
-                        Практический курс для профессионалов, которые хотят экономить до 10 часов в неделю с помощью нейросетей — без программирования и сложных терминов.
+                        Практический курс для профессионалов, которые хотят экономить до 10 часов в неделю с помощью
+                        нейросетей — без программирования и сложных терминов.
                     </p>
                     <div class="hero__buttons">
                         <a href="program.html" class="btn btn-primary">Смотреть программу</a>
@@ -1008,27 +1023,32 @@
                 <div class="hero__visual" aria-hidden="true">
                     <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                         <!-- Фоновый круг -->
-                        <circle cx="200" cy="200" r="180" fill="rgba(34, 211, 238, 0.05)"/>
+                        <circle cx="200" cy="200" r="180" fill="rgba(34, 211, 238, 0.05)" />
                         <!-- Орбиты -->
-                        <circle cx="200" cy="200" r="140" fill="none" stroke="#22D3EE" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
-                        <circle cx="200" cy="200" r="100" fill="none" stroke="#A855F7" stroke-width="1" stroke-dasharray="4 6" opacity="0.3"/>
+                        <circle cx="200" cy="200" r="140" fill="none" stroke="#22D3EE" stroke-width="1"
+                            stroke-dasharray="4 6" opacity="0.4" />
+                        <circle cx="200" cy="200" r="100" fill="none" stroke="#A855F7" stroke-width="1"
+                            stroke-dasharray="4 6" opacity="0.3" />
                         <!-- Центральный элемент — "мозг" ИИ -->
-                        <circle cx="200" cy="200" r="60" fill="url(#grad1)"/>
+                        <circle cx="200" cy="200" r="60" fill="url(#grad1)" />
                         <!-- Иконка внутри -->
-                        <path d="M175 185 Q175 170 190 170 L210 170 Q225 170 225 185 L225 200 Q225 210 215 210 L185 210 Q175 210 175 200 Z" fill="#0a0a0f" opacity="0.95"/>
-                        <circle cx="190" cy="190" r="4" fill="#22D3EE"/>
-                        <circle cx="210" cy="190" r="4" fill="#22D3EE"/>
-                        <path d="M188 200 Q200 208 212 200" stroke="#FACC15" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path
+                            d="M175 185 Q175 170 190 170 L210 170 Q225 170 225 185 L225 200 Q225 210 215 210 L185 210 Q175 210 175 200 Z"
+                            fill="#0a0a0f" opacity="0.95" />
+                        <circle cx="190" cy="190" r="4" fill="#22D3EE" />
+                        <circle cx="210" cy="190" r="4" fill="#22D3EE" />
+                        <path d="M188 200 Q200 208 212 200" stroke="#FACC15" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
                         <!-- Точки на орбитах -->
-                        <circle cx="340" cy="200" r="8" fill="#FACC15"/>
-                        <circle cx="60" cy="200" r="8" fill="#A855F7" opacity="0.6"/>
-                        <circle cx="200" cy="60" r="6" fill="#22D3EE" opacity="0.8"/>
-                        <circle cx="200" cy="340" r="6" fill="#A855F7" opacity="0.5"/>
+                        <circle cx="340" cy="200" r="8" fill="#FACC15" />
+                        <circle cx="60" cy="200" r="8" fill="#A855F7" opacity="0.6" />
+                        <circle cx="200" cy="60" r="6" fill="#22D3EE" opacity="0.8" />
+                        <circle cx="200" cy="340" r="6" fill="#A855F7" opacity="0.5" />
                         <!-- Градиент -->
                         <defs>
                             <radialGradient id="grad1" cx="50%" cy="30%">
-                                <stop offset="0%" stop-color="#22D3EE"/>
-                                <stop offset="100%" stop-color="#A855F7"/>
+                                <stop offset="0%" stop-color="#22D3EE" />
+                                <stop offset="100%" stop-color="#A855F7" />
                             </radialGradient>
                         </defs>
                     </svg>
@@ -1047,25 +1067,29 @@
         <section class="audience" id="audience">
             <div class="container">
                 <h2 class="section__title">Для кого этот курс</h2>
-                <p class="section__subtitle">Курс подойдёт тем, кто ценит своё время и хочет работать эффективнее, а не больше.</p>
+                <p class="section__subtitle">Курс подойдёт тем, кто ценит своё время и хочет работать эффективнее, а не
+                    больше.</p>
 
                 <div class="cards-grid">
                     <article class="card">
                         <div class="card__icon">🧑‍💼</div>
                         <h3 class="card__title">Фрилансеры и самозанятые</h3>
-                        <p class="card__text">Которые хотят делать больше за меньшее время и увеличить свой доход без выгорания.</p>
+                        <p class="card__text">Которые хотят делать больше за меньшее время и увеличить свой доход без
+                            выгорания.</p>
                     </article>
 
                     <article class="card">
                         <div class="card__icon">📊</div>
                         <h3 class="card__title">Маркетологи и контент-менеджеры</h3>
-                        <p class="card__text">Которым нужно генерировать идеи, тексты и креативы быстрее и качественнее.</p>
+                        <p class="card__text">Которым нужно генерировать идеи, тексты и креативы быстрее и качественнее.
+                        </p>
                     </article>
 
                     <article class="card">
                         <div class="card__icon">🏢</div>
                         <h3 class="card__title">Владельцы малого бизнеса</h3>
-                        <p class="card__text">Которые хотят автоматизировать операционку и делегировать рутину ИИ-ассистентам.</p>
+                        <p class="card__text">Которые хотят автоматизировать операционку и делегировать рутину
+                            ИИ-ассистентам.</p>
                     </article>
                 </div>
             </div>
@@ -1075,14 +1099,16 @@
         <section class="pain-solution" id="lesson">
             <div class="container">
                 <h2 class="section__title">Знакомо?</h2>
-                <p class="section__subtitle">Мы собрали типичные проблемы и показали, как нейросети решают каждую из них.</p>
+                <p class="section__subtitle">Мы собрали типичные проблемы и показали, как нейросети решают каждую из
+                    них.</p>
 
                 <div class="pain-solution__list">
                     <!-- Проблема 1 -->
                     <div class="pain-solution__row">
                         <div class="pain">
                             <div class="pain__label"><span>❌</span> Проблема</div>
-                            <p class="pain__text">Тратите часы на написание текстов, поиск референсов, составление таблиц</p>
+                            <p class="pain__text">Тратите часы на написание текстов, поиск референсов, составление
+                                таблиц</p>
                         </div>
                         <div class="pain-solution__arrow" aria-hidden="true">→</div>
                         <div class="solution">
@@ -1113,7 +1139,8 @@
                         <div class="pain-solution__arrow" aria-hidden="true">→</div>
                         <div class="solution">
                             <div class="solution__label"><span>✅</span> Решение</div>
-                            <p class="solution__text">Получите готовые формулы промптов, которые работают с первого раза</p>
+                            <p class="solution__text">Получите готовые формулы промптов, которые работают с первого раза
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -1155,31 +1182,36 @@
         <section class="principles" id="practice">
             <div class="container">
                 <h2 class="section__title">Обучение, созданное для взрослых</h2>
-                <p class="section__subtitle">Мы используем принципы андрагогики — чтобы курс работал, а не просто «проходил».</p>
+                <p class="section__subtitle">Мы используем принципы андрагогики — чтобы курс работал, а не просто
+                    «проходил».</p>
 
                 <div class="principles__grid">
                     <article class="principle">
                         <div class="principle__icon">⏱</div>
                         <h3 class="principle__title">Уважение к времени</h3>
-                        <p class="principle__text">Уроки по 10–15 минут — можно смотреть в обеденный перерыв или по дороге на работу.</p>
+                        <p class="principle__text">Уроки по 10–15 минут — можно смотреть в обеденный перерыв или по
+                            дороге на работу.</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">🎯</div>
                         <h3 class="principle__title">Практика с первого дня</h3>
-                        <p class="principle__text">80% времени — применение. Никакой «воды», только реальные задачи из вашей работы.</p>
+                        <p class="principle__text">80% времени — применение. Никакой «воды», только реальные задачи из
+                            вашей работы.</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">🧠</div>
                         <h3 class="principle__title">Опора на ваш опыт</h3>
-                        <p class="principle__text">Не учим с нуля, а развиваем то, что уже есть. Ваш опыт — главный ресурс курса.</p>
+                        <p class="principle__text">Не учим с нуля, а развиваем то, что уже есть. Ваш опыт — главный
+                            ресурс курса.</p>
                     </article>
 
                     <article class="principle">
                         <div class="principle__icon">📈</div>
                         <h3 class="principle__title">Видимый результат</h3>
-                        <p class="principle__text">Каждую неделю — применимый навык, который сразу экономит ваше время.</p>
+                        <p class="principle__text">Каждую неделю — применимый навык, который сразу экономит ваше время.
+                        </p>
                     </article>
                 </div>
             </div>
@@ -1190,7 +1222,8 @@
             <div class="container">
                 <div class="cta__inner">
                     <h2 class="cta__title">Готовы начать?</h2>
-                    <p class="cta__subtitle">Следующий поток стартует скоро. Оставьте заявку — и мы пришлём подробную программу.</p>
+                    <p class="cta__subtitle">Следующий поток стартует скоро. Оставьте заявку — и мы пришлём подробную
+                        программу.</p>
                     <a href="https://t.me/BarMaVal" class="btn btn-primary cta__btn">Записаться на курс</a>
                 </div>
             </div>
@@ -1204,16 +1237,26 @@
             <div class="footer__inner">
                 <div class="footer__brand">
                     <div class="footer__brand-title"> Марина Барышева</div>
-                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы, которые действительно работают.</p>
+                    <p class="footer__brand-text">Методолог образовательного контента для взрослых. Создаю курсы,
+                        которые действительно работают.</p>
                     <div class="footer__socials">
                         <a href="https://t.me/BarMaVal" class="footer__social" aria-label="Telegram">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.07-.06-.17-.04-.24-.02-.1.02-1.7 1.08-4.8 3.17-.45.31-.86.46-1.23.45-.41-.01-1.19-.23-1.77-.42-.72-.23-1.29-.36-1.24-.76.03-.21.32-.42.88-.64 3.45-1.5 5.75-2.49 6.9-2.97 3.29-1.37 3.97-1.51 4.42-1.51.1 0 .32.02.46.14.12.1.15.23.17.33-.01.06.01.24 0 .38z" />
+                            </svg>
                         </a>
                         <a href="#" class="footer__social" aria-label="VK">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.02 13.6h-1.2c-.45 0-.6-.37-1.42-1.2-.72-.72-1.04-.82-1.22-.82-.25 0-.32.07-.32.42v1.1c0 .3-.1.47-.86.47-1.42 0-3-0.86-4.12-2.47-1.68-2.34-2.14-4.1-2.14-4.46 0-.18.07-.34.42-.34h1.2c.32 0 .44.14.56.47.62 1.8 1.66 3.37 2.1 3.37.16 0 .24-.08.24-.5v-1.82c-.05-.62-.37-.67-.37-.89 0-.1.08-.2.22-.2h1.88c.28 0 .38.14.38.45v2.44c0 .28.12.38.2.38.16 0 .3-.1.6-.4.92-1.03 1.58-2.62 1.58-2.62.08-.18.24-.34.56-.34h1.2c.36 0 .44.18.36.45-.15.7-1.56 2.76-1.56 2.76-.12.2-.17.3 0 .5.12.16.54.52.82.84.52.58.91 1.06 1.02 1.4.12.33-.06.5-.42.5z" />
+                            </svg>
                         </a>
                         <a href="mailto:bariska71@bk.com" class="footer__social" aria-label="Email">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -1246,41 +1289,41 @@
 
     <script>
         // ===== ЭФФЕКТ ЧАСТИЦ ЗА КУРСОРОМ =====
-        (function() {
+        (function () {
             const canvas = document.getElementById('particles-canvas');
             const ctx = canvas.getContext('2d');
-            
+
             // Проверка на touch-устройства
             const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-            
+
             // Проверка prefers-reduced-motion
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            
+
             // Отключаем эффект на touch-устройствах или при prefers-reduced-motion
             if (isTouchDevice || prefersReducedMotion) {
                 canvas.style.display = 'none';
                 return;
             }
-            
+
             // Цвета частиц
             const particleColors = ['#FACC15', '#22D3EE', '#A855F7'];
-            
+
             // Настройки
             const MAX_PARTICLES = 50;
             const PARTICLE_LIFE = 1000; // мс
-            
+
             // Массив частиц
             let particles = [];
-            
+
             // Resize canvas
             function resizeCanvas() {
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
             }
-            
+
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
-            
+
             // Класс частицы
             class Particle {
                 constructor(x, y) {
@@ -1294,54 +1337,54 @@
                     this.maxLife = PARTICLE_LIFE;
                     this.born = Date.now();
                 }
-                
+
                 update() {
                     const age = Date.now() - this.born;
                     this.life = this.maxLife - age;
-                    
+
                     if (this.life <= 0) return false;
-                    
+
                     this.x += this.speedX;
                     this.y += this.speedY;
-                    
+
                     // Затухание скорости
                     this.speedX *= 0.98;
                     this.speedY *= 0.98;
-                    
+
                     return true;
                 }
-                
+
                 draw() {
                     const alpha = this.life / this.maxLife;
                     const currentSize = this.size * alpha;
-                    
+
                     ctx.save();
                     ctx.globalAlpha = alpha;
-                    
+
                     // Glow эффект
                     ctx.shadowBlur = 15;
                     ctx.shadowColor = this.color;
-                    
+
                     ctx.fillStyle = this.color;
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
                     ctx.fill();
-                    
+
                     ctx.restore();
                 }
             }
-            
+
             // Создание частиц при движении мыши
             let lastMouseX = 0;
             let lastMouseY = 0;
             let lastSpawnTime = 0;
-            
+
             window.addEventListener('mousemove', (e) => {
                 const now = Date.now();
                 const dx = e.clientX - lastMouseX;
                 const dy = e.clientY - lastMouseY;
                 const distance = Math.sqrt(dx * dx + dy * dy);
-                
+
                 // Создаём частицы только если мышь двигается достаточно быстро
                 if (distance > 5 && now - lastSpawnTime > 16) {
                     if (particles.length < MAX_PARTICLES) {
@@ -1349,45 +1392,45 @@
                     }
                     lastSpawnTime = now;
                 }
-                
+
                 lastMouseX = e.clientX;
                 lastMouseY = e.clientY;
             });
-            
+
             // Анимационный цикл
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
+
                 // Обновляем и рисуем частицы
                 particles = particles.filter(p => {
                     const alive = p.update();
                     if (alive) p.draw();
                     return alive;
                 });
-                
+
                 requestAnimationFrame(animate);
             }
-            
+
             animate();
         })();
 
         // ===== МОБИЛЬНОЕ МЕНЮ: БУРГЕР =====
-        (function() {
+        (function () {
             const burger = document.getElementById('burger-btn');
             const nav = burger ? burger.closest('.nav') : null;
-            
+
             if (!burger || !nav) return;
-            
+
             // Переключение меню
             burger.addEventListener('click', () => {
                 const isOpen = nav.classList.toggle('is-open');
                 burger.setAttribute('aria-expanded', isOpen);
                 burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-                
+
                 // Блокируем скролл body при открытом меню
                 document.body.style.overflow = isOpen ? 'hidden' : '';
             });
-            
+
             // Закрытие при клике на ссылку в мобильном меню
             const mobileLinks = nav.querySelectorAll('.nav__mobile-link, .nav__mobile-cta');
             mobileLinks.forEach(link => {
@@ -1398,7 +1441,7 @@
                     document.body.style.overflow = '';
                 });
             });
-            
+
             // Закрытие при клике вне меню
             document.addEventListener('click', (e) => {
                 if (!nav.contains(e.target) && nav.classList.contains('is-open')) {
@@ -1408,7 +1451,7 @@
                     document.body.style.overflow = '';
                 }
             });
-            
+
             // Закрытие по Escape
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && nav.classList.contains('is-open')) {
@@ -1419,7 +1462,7 @@
                     burger.focus();
                 }
             });
-            
+
             // Закрытие при изменении размера окна
             window.addEventListener('resize', () => {
                 if (window.innerWidth > 768 && nav.classList.contains('is-open')) {
@@ -1432,4 +1475,5 @@
     </script>
 
 </body>
+
 </html>
